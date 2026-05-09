@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CometPDF — Master SEO &amp; Marketing Strategy</title>
+<style>
+:root {
+  --brand:#6C3CE1; --brand-d:#4f28b5; --brand-l:#ede9ff;
+  --accent:#D97706; --green:#059669; --green-bg:#D1FAE5; --green-txt:#065F46;
+  --red:#DC2626; --red-bg:#FEE2E2; --blue:#1D4ED8; --blue-bg:#DBEAFE;
+  --text:#1E1B4B; --muted:#6B7280; --border:#E5E7EB; --bg:#F8F8FC;
+  --sidebar:260px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.75}
+
+/* SIDEBAR */
+#sb{position:fixed;top:0;left:0;width:var(--sidebar);height:100vh;background:#fff;border-right:1px solid var(--border);overflow-y:auto;padding-bottom:40px;z-index:100}
+.sb-head{padding:20px 16px 16px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sb-logo{display:flex;align-items:center;gap:10px}
+.sb-icon{width:32px;height:32px;background:linear-gradient(135deg,#6C3CE1,#a855f7);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px}
+.sb-name{font-weight:800;font-size:13px}.sb-sub{font-size:10.5px;color:var(--muted)}
+.sb-section{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9CA3AF;padding:16px 16px 4px}
+#sb a{display:block;padding:6px 16px;font-size:12px;color:var(--muted);text-decoration:none;border-left:3px solid transparent;line-height:1.4}
+#sb a:hover{color:var(--brand);background:var(--brand-l);border-left-color:var(--brand)}
+#sb a.on{color:var(--brand);background:var(--brand-l);border-left-color:var(--brand);font-weight:600}
+
+/* MAIN */
+#main{margin-left:var(--sidebar);max-width:920px;padding:48px 52px 100px}
+
+/* COVER */
+.cover{background:linear-gradient(135deg,#0F0A2E 0%,#2D1B69 45%,#6C3CE1 100%);border-radius:16px;padding:52px 48px;color:#fff;margin-bottom:56px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:rgba(255,255,255,.04);border-radius:50%}
+.cover::after{content:'';position:absolute;bottom:-60px;left:200px;width:200px;height:200px;background:rgba(168,85,247,.15);border-radius:50%}
+.cover-tag{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a78bfa;margin-bottom:14px}
+.cover h1{font-size:40px;font-weight:900;line-height:1.1;margin-bottom:16px}
+.cover h1 em{color:#a78bfa;font-style:normal}
+.cover-desc{font-size:15.5px;color:#c4b5fd;max-width:560px;margin-bottom:32px;line-height:1.6}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 12px}
+.cs .v{font-size:22px;font-weight:800;color:#fff}.cs .l{font-size:10.5px;color:#a78bfa;margin-top:2px}
+
+/* TYPOGRAPHY */
+.sec{margin-bottom:64px;scroll-margin-top:20px}
+h2{font-size:24px;font-weight:800;margin-bottom:6px;padding-bottom:12px;border-bottom:3px solid var(--brand-l);display:flex;align-items:center;gap:10px}
+.h2n{width:30px;height:30px;background:var(--brand);border-radius:7px;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+h3{font-size:17px;font-weight:700;margin:28px 0 8px;color:var(--text)}
+h4{font-size:13.5px;font-weight:700;color:var(--brand-d);margin:18px 0 6px}
+p{margin-bottom:12px;color:#374151}
+ul,ol{padding-left:20px;margin-bottom:12px}
+li{margin-bottom:5px;color:#374151}
+li strong{color:var(--text)}
+strong{color:var(--text)}
+
+/* CALLOUTS */
+.box{border-radius:10px;padding:16px 20px;margin:18px 0}
+.box-brand{background:var(--brand-l);border-left:4px solid var(--brand)}
+.box-green{background:var(--green-bg);border-left:4px solid var(--green)}
+.box-amber{background:#FEF3C7;border-left:4px solid var(--accent)}
+.box-red{background:var(--red-bg);border-left:4px solid var(--red)}
+.box-blue{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.box-dark{background:#1E1B4B;border-radius:10px;padding:18px 20px;margin:18px 0}
+.box-dark p,.box-dark li,.box-dark code{color:#e2e8f0}
+.box-title{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.bt-brand{color:var(--brand-d)}.bt-green{color:var(--green-txt)}.bt-amber{color:#92400E}.bt-red{color:#991B1B}.bt-blue{color:#1e40af}
+.box p{margin:0;font-size:13.5px}
+
+/* TABLES */
+.tw{overflow-x:auto;margin:14px 0 22px;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--text);color:#fff;padding:9px 13px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.04em}
+td{padding:9px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#FAFAFA}
+
+/* BADGES */
+.b{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.03em}
+.bg{background:var(--green-bg);color:var(--green-txt)}
+.br{background:var(--red-bg);color:#991B1B}
+.ba{background:#FEF3C7;color:#92400E}
+.bp{background:var(--brand-l);color:var(--brand-d)}
+.bb{background:var(--blue-bg);color:var(--blue)}
+
+/* METRIC GRID */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 26px}
+.mc{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 14px;text-align:center}
+.mc .v{font-size:26px;font-weight:800;color:var(--brand)}.mc .l{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* PHASE BLOCKS */
+.phase{background:#fff;border:1.5px solid var(--border);border-radius:14px;margin-bottom:20px;overflow:hidden}
+.ph-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.ph-tag{padding:4px 12px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ph1 .ph-tag{background:#DBEAFE;color:#1D4ED8}
+.ph2 .ph-tag{background:var(--green-bg);color:var(--green-txt)}
+.ph3 .ph-tag{background:#FEF3C7;color:#92400E}
+.ph4 .ph-tag{background:#FCE7F3;color:#9D174D}
+.ph-head h3{margin:0;font-size:15px}
+.ph-tf{margin-left:auto;font-size:11px;color:var(--muted)}
+.ph-body{padding:16px 18px}
+
+/* STEP BLOCKS */
+.steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.step{display:flex;gap:14px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.step-num{width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:12.5px;color:#4B5563;line-height:1.5}
+
+/* CODE BLOCKS */
+pre{background:#1E1B4B;color:#e2e8f0;padding:16px 18px;border-radius:10px;font-size:12px;overflow-x:auto;margin:12px 0;line-height:1.6}
+code{background:#F3F4F6;color:#6C3CE1;padding:1px 5px;border-radius:4px;font-size:12px}
+pre code{background:transparent;color:inherit;padding:0}
+
+/* KW TAGS */
+.kw-wrap{margin:10px 0 14px}
+.kw{display:inline-block;background:var(--brand-l);color:var(--brand-d);border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:600;margin:3px 3px 3px 0}
+.kw-vol{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+/* MILESTONE */
+.milestone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px}
+.ms{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.ms .mo{font-size:11px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.ms .num{font-size:22px;font-weight:800;color:var(--text)}
+.ms .sub{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* CHECKLIST */
+.cl{list-style:none;padding:0;margin:12px 0}
+.cl li{padding:6px 0 6px 26px;border-bottom:1px solid #f3f4f6;position:relative;font-size:13px;color:#374151}
+.cl li:last-child{border-bottom:none}
+.cl li::before{content:'☐';position:absolute;left:0;color:var(--brand);font-size:14px}
+
+/* OUTREACH BOX */
+.email-box{background:#F9F9FC;border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+.email-box .subj{font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.email-box p{font-size:13px;color:#374151;margin-bottom:8px}
+
+/* COMP GRID */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 22px}
+.cc{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px}
+.cc h4{font-size:13px;margin:0 0 4px;color:var(--text)}
+.cc .ct{font-size:10.5px;color:var(--muted);margin-bottom:8px}
+.cc-row{display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid #f3f4f6}
+.cc-row:last-child{border-bottom:none}
+
+/* FOOTER */
+.footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--border);text-align:center;font-size:11.5px;color:#9CA3AF}
+
+@media print{#sb{display:none}#main{margin-left:0;padding:32px}}
+@media(max-width:768px){#sb{display:none}#main{margin-left:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<aside id="sb">
+  <div class="sb-head">
+    <div class="sb-logo">
+      <div class="sb-icon">C</div>
+      <div><div class="sb-name">CometPDF</div><div class="sb-sub">Master Strategy 2026</div></div>
+    </div>
+  </div>
+  <nav>
+    <div class="sb-section">Foundation</div>
+    <a href="#s1">1. Executive Summary</a>
+    <a href="#s2">2. Market &amp; Positioning</a>
+    <a href="#s3">3. Competitive Intelligence</a>
+    <a href="#s4">4. Keyword Architecture</a>
+
+    <div class="sb-section">SEO Build</div>
+    <a href="#s5">5. Site Architecture</a>
+    <a href="#s6">6. On-Page Standards</a>
+    <a href="#s7">7. Technical SEO</a>
+    <a href="#s8">8. Content Strategy</a>
+    <a href="#s9">9. Link Acquisition</a>
+    <a href="#s10">10. GEO / AI Search</a>
+
+    <div class="sb-section">Marketing</div>
+    <a href="#s11">11. Marketing Strategy</a>
+    <a href="#s12">12. Community &amp; PR</a>
+
+    <div class="sb-section">Execution</div>
+    <a href="#s13">13. Month-by-Month Roadmap</a>
+    <a href="#s14">14. Milestones &amp; KPIs</a>
+    <a href="#s15">15. Resource Plan</a>
+    <a href="#s16">16. Start Here — Day 1</a>
+  </nav>
+</aside>
+
+<main id="main">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Master SEO &amp; Marketing Strategy — Cofounder Briefing · May 2026</div>
+  <h1>From Zero to<br><em>Top of the Niche</em><br>in 12 Months</h1>
+  <div class="cover-desc">A complete, self-sufficient playbook for making CometPDF the most visible, most trusted, and most downloaded offline PDF tool on the internet. Every step is described in execution-ready detail.</div>
+  <div class="cover-stats">
+    <div class="cs"><div class="v">100K</div><div class="l">Organic visits/mo target (Month 12)</div></div>
+    <div class="cs"><div class="v">150K+</div><div class="l">Monthly searches in the offline PDF niche</div></div>
+    <div class="cs"><div class="v">$0</div><div class="l">Cost of the first 20 quality backlinks</div></div>
+    <div class="cs"><div class="v">0</div><div class="l">True cross-platform offline competitors</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S1: EXECUTIVE SUMMARY                   -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s1">
+<h2><span class="h2n">1</span>Executive Summary</h2>
+
+<p>CometPDF is not trying to beat Adobe Acrobat. It is trying to become the undisputed #1 result for every search query where the user explicitly does not want to upload their file — and then use that authority as a launchpad into broader PDF keywords as domain strength compounds.</p>
+
+<p>The PDF tools market is a paradox: it is massive (~30 million monthly searches) and extremely competitive at the top, yet it has a structural gap no incumbent can fill. Every market leader — Smallpdf, iLovePDF, Adobe, PDF24's web version — is built on server-side file processing. Their entire architecture requires your file to leave your device. This means they literally cannot rank authentically for "offline PDF editor" or "compress PDF without uploading" — because their product does the opposite.</p>
+
+<div class="box box-brand">
+  <div class="box-title bt-brand">The Moat</div>
+  <p>CometPDF's competitive moat is not a feature. It's an architectural decision that incumbents cannot reverse without rebuilding their core product. No amount of marketing spend changes this. We enter at exactly the point where privacy concern is peaking in mainstream search behavior.</p>
+</div>
+
+<p>This document is built for two purposes: (1) giving both cofounders a shared, detailed mental model of the strategy so decisions are aligned, and (2) serving as a literal execution guide that a solo founder or contractor can follow without needing to fill in strategic blanks.</p>
+
+<h3>What "Top of the Niche" Means</h3>
+<ul>
+  <li><strong>Ranking #1–3</strong> for every "offline PDF" and "pdf without uploading" keyword class within 6 months</li>
+  <li><strong>Ranking #1–5</strong> for "pdf editor for [platform]" queries within 9 months</li>
+  <li><strong>Appearing in Google AI Overviews, ChatGPT, and Perplexity</strong> responses for privacy-PDF queries within 6 months</li>
+  <li><strong>Becoming the default recommendation</strong> in privacy communities (Reddit r/privacy, PrivacyGuides.org) within 6 months</li>
+  <li><strong>Breaking into top 20</strong> for "compress pdf," "merge pdf," "sign pdf" within 12 months</li>
+</ul>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S2: MARKET & POSITIONING                -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s2">
+<h2><span class="h2n">2</span>Market &amp; Positioning</h2>
+
+<h3>Market Size</h3>
+<p>The PDF tools market generates over 50 million monthly Google searches globally. Within that, the offline/privacy sub-niche is roughly 150,000–300,000 monthly searches — enough to build a significant business, and completely underserved.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Market Segment</th><th>Monthly Searches</th><th>Competition Level</th><th>Our Entry Point</th></tr></thead>
+<tbody>
+<tr><td>Offline / no-upload PDF</td><td>150K–300K</td><td><span class="b bg">Low–Medium</span></td><td>Immediate (Month 1)</td></tr>
+<tr><td>Platform-specific PDF tools</td><td>80K–150K</td><td><span class="b ba">Medium</span></td><td>Month 3</td></tr>
+<tr><td>Competitor alternative searches</td><td>60K–120K</td><td><span class="b ba">Medium</span></td><td>Month 4</td></tr>
+<tr><td>General PDF tasks (compress, merge, etc.)</td><td>10M+</td><td><span class="b br">Very High</span></td><td>Month 9+</td></tr>
+</tbody>
+</table></div>
+
+<h3>Brand Positioning</h3>
+<p>We need a positioning statement that is sharp enough to anchor every piece of content, every meta description, and every outreach email. The positioning evolves as we grow:</p>
+
+<div class="tw"><table>
+<thead><tr><th>Phase</th><th>Positioning</th><th>Audience</th></tr></thead>
+<tbody>
+<tr><td><strong>Months 1–6</strong></td><td>"The PDF toolkit where your files never leave your device."</td><td>Privacy-conscious users; professionals with confidential docs</td></tr>
+<tr><td><strong>Months 6–12</strong></td><td>"The fastest, most private PDF toolkit. Works on every platform, online or off."</td><td>Broader audience + platform-specific searchers</td></tr>
+<tr><td><strong>Year 2+</strong></td><td>"The world's most trusted offline PDF toolkit."</td><td>General PDF users; enterprises with compliance needs</td></tr>
+</tbody>
+</table></div>
+
+<h3>The Three User Segments We Target First</h3>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">A</div>
+    <div>
+      <div class="step-title">The Privacy Seeker</div>
+      <div class="step-desc">Handles sensitive documents — legal contracts, medical records, tax forms, financial statements. Has been burned by a cloud tool's data practices or seen news about PDF converter malware. Searches "pdf editor no upload," "compress pdf without uploading," "secure pdf tool." High lifetime value, tells friends and colleagues. This is our core user in Phase 1.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">B</div>
+    <div>
+      <div class="step-title">The Competitor-Frustrated User</div>
+      <div class="step-desc">Hit Smallpdf's 2-tasks-per-hour limit, or Adobe's paywall, or iLovePDF's file size cap. Actively searching for a better free alternative. Searches "smallpdf alternative," "free pdf editor no limit," "ilovepdf alternative offline." High conversion intent — they've already decided to switch; we just need to be the answer. Primary Phase 2 target.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">C</div>
+    <div>
+      <div class="step-title">The General PDF User</div>
+      <div class="step-desc">Needs to compress, merge, or sign a PDF right now. Doesn't necessarily care about privacy yet — but after we explain the risk, they do. Searches "compress pdf," "merge pdf online." 10M+ monthly volume. We can't rank for these early, but our feature pages serve as long-term investment. Primary Phase 3+ target.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S3: COMPETITIVE INTELLIGENCE           -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s3">
+<h2><span class="h2n">3</span>Competitive Intelligence</h2>
+
+<p>Understanding exactly where each competitor is strong and weak lets us sequence our attacks correctly. We never enter territory where we're the underdog — we find gaps, colonize them, and build authority before expanding.</p>
+
+<div class="cg">
+  <div class="cc">
+    <h4>Adobe Acrobat</h4><div class="ct">Enterprise · Cloud · Paid</div>
+    <div class="cc-row"><span>Domain Rating</span><span><strong>91</strong></span></div>
+    <div class="cc-row"><span>Est. Monthly Traffic</span><span>15M+</span></div>
+    <div class="cc-row"><span>Truly Offline?</span><span><span class="b br">No</span></span></div>
+    <div class="cc-row"><span>Free Tier?</span><span><span class="b br">No ($23/mo)</span></span></div>
+    <div class="cc-row"><span>Our Angle</span><span>Free + offline</span></div>
+  </div>
+  <div class="cc">
+    <h4>Smallpdf</h4><div class="ct">Web App · Cloud · Freemium</div>
+    <div class="cc-row"><span>Domain Rating</span><span><strong>82</strong></span></div>
+    <div class="cc-row"><span>Est. Monthly Traffic</span><span>30M+</span></div>
+    <div class="cc-row"><span>Truly Offline?</span><span><span class="b br">No</span></span></div>
+    <div class="cc-row"><span>Free Tier?</span><span><span class="b ba">2 tasks/hr limit</span></span></div>
+    <div class="cc-row"><span>Our Angle</span><span>Unlimited + offline</span></div>
+  </div>
+  <div class="cc">
+    <h4>iLovePDF</h4><div class="ct">Web App · Cloud · Freemium</div>
+    <div class="cc-row"><span>Domain Rating</span><span><strong>78</strong></span></div>
+    <div class="cc-row"><span>Est. Monthly Traffic</span><span>25M+</span></div>
+    <div class="cc-row"><span>Truly Offline?</span><span><span class="b br">No</span></span></div>
+    <div class="cc-row"><span>Free Tier?</span><span><span class="b ba">File size cap</span></span></div>
+    <div class="cc-row"><span>Our Angle</span><span>No limits + private</span></div>
+  </div>
+  <div class="cc">
+    <h4>PDF24</h4><div class="ct">Web + Desktop · Partial offline</div>
+    <div class="cc-row"><span>Domain Rating</span><span><strong>72</strong></span></div>
+    <div class="cc-row"><span>Est. Monthly Traffic</span><span>8M+</span></div>
+    <div class="cc-row"><span>Truly Offline?</span><span><span class="b ba">Desktop only</span></span></div>
+    <div class="cc-row"><span>Free Tier?</span><span><span class="b bg">Yes</span></span></div>
+    <div class="cc-row"><span>Our Angle</span><span>Cross-platform offline</span></div>
+  </div>
+  <div class="cc">
+    <h4>Sejda</h4><div class="ct">Web + Desktop · Freemium</div>
+    <div class="cc-row"><span>Domain Rating</span><span><strong>68</strong></span></div>
+    <div class="cc-row"><span>Est. Monthly Traffic</span><span>3M+</span></div>
+    <div class="cc-row"><span>Truly Offline?</span><span><span class="b ba">Paid only</span></span></div>
+    <div class="cc-row"><span>Free Tier?</span><span><span class="b ba">3 tasks/hr</span></span></div>
+    <div class="cc-row"><span>Our Angle</span><span>Free + truly offline</span></div>
+  </div>
+  <div class="cc">
+    <h4>Foxit PDF</h4><div class="ct">Desktop · Paid · Enterprise</div>
+    <div class="cc-row"><span>Domain Rating</span><span><strong>75</strong></span></div>
+    <div class="cc-row"><span>Est. Monthly Traffic</span><span>2M+</span></div>
+    <div class="cc-row"><span>Truly Offline?</span><span><span class="b bg">Yes</span></span></div>
+    <div class="cc-row"><span>Free Tier?</span><span><span class="b br">No</span></span></div>
+    <div class="cc-row"><span>Our Angle</span><span>Same offline, free</span></div>
+  </div>
+</div>
+
+<h3>Keyword Gap Analysis — Where We Attack</h3>
+<div class="tw"><table>
+<thead><tr><th>Keyword</th><th>Current #1 Ranking</th><th>Their Problem</th><th>Our Advantage</th><th>Phase</th></tr></thead>
+<tbody>
+<tr><td>offline pdf editor</td><td>PDF24 + blogs</td><td>PDF24 is Windows-only; blogs don't have the product</td><td>True cross-platform offline</td><td><span class="b bb">Month 1</span></td></tr>
+<tr><td>compress pdf without uploading</td><td>Generic how-to blogs</td><td>No product behind the content</td><td>We are the product</td><td><span class="b bb">Month 1</span></td></tr>
+<tr><td>pdf editor mac offline free</td><td>Unranked / thin</td><td>PDF24 literally doesn't support Mac</td><td>Mac-native, fully offline</td><td><span class="b bb">Month 1</span></td></tr>
+<tr><td>pdf editor linux offline</td><td>LibreOffice articles</td><td>LibreOffice is not a PDF editor</td><td>Real dedicated PDF editor for Linux</td><td><span class="b bb">Month 2</span></td></tr>
+<tr><td>sign pdf offline</td><td>Smallpdf blog (their product requires upload)</td><td>Content intent mismatch</td><td>We actually sign offline</td><td><span class="b bb">Month 2</span></td></tr>
+<tr><td>smallpdf alternative offline</td><td>Comparison blogs, Capterra</td><td>No clear product winner</td><td>We're the obvious answer</td><td><span class="b ba">Month 3</span></td></tr>
+<tr><td>pdf24 alternative mac</td><td>None (untapped)</td><td>PDF24 abandoned Mac users</td><td>Perfect fit</td><td><span class="b ba">Month 3</span></td></tr>
+<tr><td>gdpr pdf processing</td><td>Legal blogs</td><td>No product recommendation</td><td>We solve the GDPR problem</td><td><span class="b ba">Month 4</span></td></tr>
+<tr><td>compress pdf</td><td>Adobe, Smallpdf</td><td>DR 82–91</td><td>Feature page + content cluster</td><td><span class="b br">Month 9+</span></td></tr>
+</tbody>
+</table></div>
+
+<div class="box box-green">
+  <div class="box-title bt-green">The Structural Moat in Plain Terms</div>
+  <p>PDF24 is the closest competitor with an offline angle — but their desktop app is Windows-only, and their web tool still uploads files to servers. Mac and Linux users searching for offline PDF tools are completely underserved right now. This is the biggest single opportunity: be the PDF24 for Mac and Linux, and do it better.</p>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S4: KEYWORD ARCHITECTURE               -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s4">
+<h2><span class="h2n">4</span>Keyword Architecture</h2>
+
+<p>Keyword strategy is not a list of words — it is a sequenced acquisition plan. Every keyword we target should either be winnable now, or be building toward a position that will be winnable in 3–6 months. We never spray and pray.</p>
+
+<h3>Layer 1: Niche Dominance (Target from Day 1)</h3>
+<p>These keywords have low-to-medium competition and direct product-market fit. Every user who searches these is a near-perfect CometPDF prospect. Goal: rank #1–3 for all of these within 6 months.</p>
+
+<div class="box box-brand" style="margin:12px 0 18px">
+  <div class="box-title bt-brand">Layer 1 Keywords</div>
+  <div class="kw-wrap">
+    <span class="kw">offline pdf editor</span>
+    <span class="kw">pdf editor no upload</span>
+    <span class="kw">compress pdf without uploading</span>
+    <span class="kw">merge pdf offline</span>
+    <span class="kw">sign pdf offline</span>
+    <span class="kw">split pdf offline</span>
+    <span class="kw">best offline pdf editor</span>
+    <span class="kw">secure pdf editor</span>
+    <span class="kw">pdf editor no cloud</span>
+    <span class="kw">pdf editor without internet</span>
+    <span class="kw">password protect pdf offline</span>
+    <span class="kw">pdf tool no upload</span>
+    <span class="kw">edit pdf without uploading</span>
+    <span class="kw">pdf converter offline</span>
+  </div>
+  <div class="kw-vol">Combined volume: ~120,000–200,000 searches/month globally. Competition: Low to Medium (DR 20–45 required to rank). No single tool dominates this cluster.</div>
+</div>
+
+<h3>Layer 2: Platform + Alternative Keywords (Target from Month 3)</h3>
+<p>Users already dissatisfied with a tool or locked to a specific operating system. High intent to switch. Goal: rank #1–5 by Month 9.</p>
+
+<div class="box box-blue" style="margin:12px 0 18px">
+  <div class="box-title bt-blue">Layer 2 Keywords</div>
+  <div class="kw-wrap">
+    <span class="kw">pdf editor mac offline free</span>
+    <span class="kw">pdf editor linux offline</span>
+    <span class="kw">pdf editor ipad offline</span>
+    <span class="kw">pdf editor android offline</span>
+    <span class="kw">free offline pdf editor windows</span>
+    <span class="kw">smallpdf alternative offline</span>
+    <span class="kw">smallpdf alternative free unlimited</span>
+    <span class="kw">adobe acrobat alternative free offline</span>
+    <span class="kw">ilovepdf alternative offline</span>
+    <span class="kw">pdf24 alternative mac</span>
+    <span class="kw">pdf24 alternative linux</span>
+    <span class="kw">best free pdf editor 2026</span>
+    <span class="kw">pdf editor for lawyers offline</span>
+    <span class="kw">hipaa compliant pdf editor</span>
+    <span class="kw">gdpr compliant pdf editor</span>
+  </div>
+  <div class="kw-vol">Combined volume: ~90,000–150,000 searches/month. Competition: Medium (DR 30–55 required). High commercial intent — users are actively shopping for alternatives.</div>
+</div>
+
+<h3>Layer 3: High-Volume General Terms (Target from Month 9)</h3>
+<p>These keywords are dominated by DR 80–91 sites. We don't chase them early. We build our feature pages around these terms and let authority accumulate. A top-20 ranking on "compress pdf" from a DR 30 site is a major milestone — it signals we've broken through.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Keyword</th><th>Monthly Volume</th><th>Current #1</th><th>Required DR to Break Top 20</th><th>Target Month</th></tr></thead>
+<tbody>
+<tr><td>compress pdf</td><td>2.5M+</td><td>Adobe Acrobat</td><td>DR 35+</td><td>Month 10</td></tr>
+<tr><td>merge pdf</td><td>1.8M+</td><td>Smallpdf</td><td>DR 35+</td><td>Month 10</td></tr>
+<tr><td>pdf to word</td><td>5M+</td><td>Adobe, iLovePDF</td><td>DR 40+</td><td>Month 12</td></tr>
+<tr><td>split pdf</td><td>900K+</td><td>iLovePDF</td><td>DR 30+</td><td>Month 9</td></tr>
+<tr><td>sign pdf</td><td>700K+</td><td>Adobe, Smallpdf</td><td>DR 35+</td><td>Month 10</td></tr>
+<tr><td>edit pdf free</td><td>1.2M+</td><td>Adobe, Smallpdf</td><td>DR 35+</td><td>Month 11</td></tr>
+<tr><td>pdf editor free</td><td>800K+</td><td>Various</td><td>DR 30+</td><td>Month 9</td></tr>
+</tbody>
+</table></div>
+
+<h3>Long-Tail Goldmine</h3>
+<p>Beyond these layers, there are thousands of long-tail queries worth targeting through blog content. These individually get 200–3,000 searches/month but collectively add up. Examples:</p>
+
+<div class="tw"><table>
+<thead><tr><th>Long-Tail Query</th><th>Volume/mo</th><th>Difficulty</th><th>Content Type</th></tr></thead>
+<tbody>
+<tr><td>how to compress pdf on mac without losing quality</td><td>1,500–3,000</td><td><span class="b bg">Low</span></td><td>Blog how-to</td></tr>
+<tr><td>is it safe to upload pdf to smallpdf</td><td>800–2,000</td><td><span class="b bg">Low</span></td><td>Privacy article</td></tr>
+<tr><td>how to sign pdf offline iphone</td><td>600–1,500</td><td><span class="b bg">Low</span></td><td>Platform guide</td></tr>
+<tr><td>pdf tool that doesn't store files</td><td>400–1,000</td><td><span class="b bg">Low</span></td><td>Feature/homepage</td></tr>
+<tr><td>gdpr compliant pdf processing</td><td>300–800</td><td><span class="b bg">Low</span></td><td>Privacy article</td></tr>
+<tr><td>best pdf editor for linux no internet</td><td>300–700</td><td><span class="b bg">Low</span></td><td>Platform page</td></tr>
+<tr><td>how to flatten pdf offline</td><td>200–500</td><td><span class="b bg">Very Low</span></td><td>How-to blog</td></tr>
+<tr><td>convert word to pdf without microsoft</td><td>500–1,200</td><td><span class="b bg">Low</span></td><td>Feature/blog</td></tr>
+</tbody>
+</table></div>
+
+<h3>Keyword Prioritization Framework</h3>
+<p>When deciding which keyword to write next, score it on three factors and take the highest-scoring one:</p>
+<ul>
+  <li><strong>Relevance (1–5):</strong> How closely does CometPDF solve this query? "compress pdf without uploading" = 5. "compress pdf" = 3.</li>
+  <li><strong>Winability (1–5):</strong> Can we rank for this with our current DR? Use Ahrefs KD score as proxy. KD under 20 = 5, KD 20–40 = 3, KD 40+ = 1 (for now).</li>
+  <li><strong>Volume (1–5):</strong> Monthly search volume. 10K+ = 5, 1K–10K = 3, 100–1K = 2, under 100 = 1.</li>
+</ul>
+<p>Always pick the keyword with Relevance + Winability + Volume ≥ 11 first. This ensures we're doing work that compounds immediately rather than gambling on long shots.</p>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S5: SITE ARCHITECTURE                   -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s5">
+<h2><span class="h2n">5</span>Site Architecture</h2>
+
+<p>Site architecture is an SEO strategy, not just an IA exercise. The way pages are organized determines which topics Google assigns authority to, how link equity distributes across the site, and how quickly a new site can build topical depth. Every URL decision has SEO consequences.</p>
+
+<h3>Core Architectural Principle: Feature Pages as Primary Hubs</h3>
+<p>Privacy messaging and offline positioning get woven into every page — the homepage, every feature page, every blog post — rather than siloed to a dedicated hub. This approach distributes topical authority across the entire site instead of funneling it to a single page. Each feature page becomes a self-contained authority node for its own keyword cluster.</p>
+
+<h3>Full URL Structure</h3>
+
+<div class="tw"><table>
+<thead><tr><th>URL</th><th>Primary Keyword Target</th><th>Schema</th><th>Launch</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td>offline pdf toolkit, pdf editor no upload</td><td>Organization + WebSite + SoftwareApplication</td><td>Week 1</td><td><span class="b bb">P0</span></td></tr>
+<tr><td><code>/download</code></td><td>download cometpdf, cometpdf for [os]</td><td>SoftwareApplication per platform</td><td>Week 1</td><td><span class="b bb">P0</span></td></tr>
+<tr><td><code>/features</code></td><td>offline pdf features, pdf tools offline</td><td>ItemList of SoftwareApplication</td><td>Week 2</td><td><span class="b bb">P0</span></td></tr>
+<tr><td><code>/pricing</code></td><td>cometpdf free, pdf editor free</td><td>PriceSpecification</td><td>Week 2</td><td><span class="b bb">P0</span></td></tr>
+<tr><td><code>/faq</code></td><td>cometpdf faq, is cometpdf safe</td><td>FAQPage</td><td>Week 2</td><td><span class="b bb">P0</span></td></tr>
+<tr><td><code>/about</code></td><td>cometpdf team, about cometpdf</td><td>Organization + Person</td><td>Week 2</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/changelog</code></td><td>cometpdf updates</td><td>SoftwareSourceCode</td><td>Week 4</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/compress-pdf</code></td><td>compress pdf offline, compress pdf without uploading</td><td>SoftwareApplication + HowTo</td><td>Week 5</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/merge-pdf</code></td><td>merge pdf offline, combine pdf files offline</td><td>SoftwareApplication + HowTo</td><td>Week 5</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/sign-pdf</code></td><td>sign pdf offline, sign pdf without uploading</td><td>SoftwareApplication + HowTo</td><td>Week 5</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/split-pdf</code></td><td>split pdf offline, split pdf no internet</td><td>SoftwareApplication + HowTo</td><td>Week 5</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/edit-pdf</code></td><td>edit pdf offline, pdf editor no cloud</td><td>SoftwareApplication + HowTo</td><td>Week 6</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/pdf-to-word</code></td><td>pdf to word offline, convert pdf to word no upload</td><td>SoftwareApplication + HowTo</td><td>Week 6</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/protect-pdf</code></td><td>password protect pdf offline, encrypt pdf offline</td><td>SoftwareApplication + HowTo</td><td>Week 6</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/watermark-pdf</code></td><td>add watermark pdf offline</td><td>SoftwareApplication + HowTo</td><td>Week 6</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/pdf-to-jpg</code></td><td>pdf to jpg offline, convert pdf to image offline</td><td>SoftwareApplication + HowTo</td><td>Week 6</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/features/word-to-pdf</code></td><td>word to pdf offline, convert word to pdf without upload</td><td>SoftwareApplication + HowTo</td><td>Week 6</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/platforms/windows</code></td><td>pdf editor windows offline free</td><td>SoftwareApplication + operatingSystem</td><td>Week 7</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/platforms/mac</code></td><td>pdf editor mac offline free, pdf24 alternative mac</td><td>SoftwareApplication + operatingSystem</td><td>Week 7</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/platforms/linux</code></td><td>pdf editor linux offline free</td><td>SoftwareApplication + operatingSystem</td><td>Week 7</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/platforms/ios</code></td><td>pdf editor ipad offline, pdf editor iphone offline</td><td>SoftwareApplication + operatingSystem</td><td>Week 8</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/platforms/android</code></td><td>pdf editor android offline</td><td>SoftwareApplication + operatingSystem</td><td>Week 8</td><td><span class="b bg">P1</span></td></tr>
+<tr><td><code>/compare/cometpdf-vs-smallpdf</code></td><td>cometpdf vs smallpdf, smallpdf alternative offline</td><td>Product + FAQPage</td><td>Week 9</td><td><span class="b ba">P2</span></td></tr>
+<tr><td><code>/compare/cometpdf-vs-adobe</code></td><td>adobe acrobat alternative free offline</td><td>Product + FAQPage</td><td>Week 9</td><td><span class="b ba">P2</span></td></tr>
+<tr><td><code>/compare/cometpdf-vs-ilovepdf</code></td><td>ilovepdf alternative offline</td><td>Product + FAQPage</td><td>Week 10</td><td><span class="b ba">P2</span></td></tr>
+<tr><td><code>/compare/cometpdf-vs-pdf24</code></td><td>pdf24 alternative mac linux</td><td>Product + FAQPage</td><td>Week 10</td><td><span class="b ba">P2</span></td></tr>
+<tr><td><code>/compare/best-offline-pdf-editors</code></td><td>best offline pdf editors 2026</td><td>ItemList + FAQPage</td><td>Week 11</td><td><span class="b ba">P2</span></td></tr>
+<tr><td><code>/blog</code></td><td>Hub for all blog content</td><td>Blog</td><td>Week 4</td><td><span class="b ba">P2</span></td></tr>
+<tr><td><code>/use-cases/legal</code></td><td>pdf editor for lawyers offline</td><td>WebPage</td><td>Month 5</td><td><span class="b br">P3</span></td></tr>
+<tr><td><code>/use-cases/medical</code></td><td>hipaa compliant pdf editor</td><td>WebPage</td><td>Month 5</td><td><span class="b br">P3</span></td></tr>
+<tr><td><code>/use-cases/students</code></td><td>free pdf editor for students</td><td>WebPage</td><td>Month 5</td><td><span class="b br">P3</span></td></tr>
+<tr><td><code>/glossary</code></td><td>pdf terminology, what is pdf/a</td><td>DefinedTermSet</td><td>Month 7</td><td><span class="b br">P3</span></td></tr>
+</tbody>
+</table></div>
+
+<h3>Internal Linking Rules (Enforce These Always)</h3>
+<ol>
+  <li><strong>Every feature page</strong> links to: the homepage, 2 related feature pages, 1 relevant blog post, and the /features hub</li>
+  <li><strong>Every blog post</strong> links to: at least 1 feature page (with keyword-rich anchor), 2 other blog posts, and the download page</li>
+  <li><strong>Every comparison page</strong> links to: relevant feature pages, the platform page (if applicable), and 2 blog posts</li>
+  <li><strong>Anchor text</strong> must contain the target keyword of the destination page — never use "click here" or "learn more" alone</li>
+  <li><strong>Homepage</strong> links to all Tier 1 and Tier 2 pages via feature cards — this distributes authority from the most linked-to page across the site</li>
+</ol>
+
+<h3>Homepage Architecture — Above the Fold</h3>
+<p>The homepage is the highest-value real estate on the site. Every element must earn its position. Here is the exact structure that maximizes both SEO and conversion:</p>
+
+<div class="box box-dark">
+  <p><strong>H1 (target keyword):</strong> "The Offline PDF Toolkit. No Upload, No Account, No Limits."</p>
+  <p style="margin-top:8px"><strong>Trust row immediately below H1:</strong> Three badges — "100% Offline Processing" · "Zero Files Uploaded" · "Works on Every Platform"</p>
+  <p style="margin-top:8px"><strong>Primary CTA:</strong> Platform-auto-detected download button (e.g., "Download for Mac" if macOS is detected)</p>
+  <p style="margin-top:8px"><strong>Secondary CTA:</strong> "See all features →" linking to /features</p>
+  <p style="margin-top:8px"><strong>Social proof block:</strong> Download count, user count, or press mention logos</p>
+  <p style="margin-top:8px"><strong>Feature grid:</strong> Cards for Compress, Merge, Sign, Split, Convert — each linking to respective /features/ page</p>
+  <p style="margin-top:8px"><strong>Privacy explainer section:</strong> "How CometPDF is different" — brief explanation of local processing with a simple diagram. No external hub page needed — this section becomes the privacy authority content on the homepage itself.</p>
+  <p style="margin-top:8px"><strong>Platform badges:</strong> Windows · macOS · Linux · iOS · Android — all linked to /platforms/ pages</p>
+  <p style="margin-top:8px"><strong>FAQ section with schema:</strong> 5 top questions inline on homepage with FAQPage schema</p>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S6: ON-PAGE SEO STANDARDS              -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s6">
+<h2><span class="h2n">6</span>On-Page SEO Standards</h2>
+
+<p>On-page standards are the rules every page must follow before it publishes. These aren't suggestions — they're the baseline that determines whether a page has any chance of ranking. Build these as a checklist into your publishing workflow.</p>
+
+<h3>Title Tag Templates</h3>
+<div class="tw"><table>
+<thead><tr><th>Page Type</th><th>Template</th><th>Example</th><th>Max Length</th></tr></thead>
+<tbody>
+<tr><td>Homepage</td><td>[Brand]: [Core USP] — [Year]</td><td>CometPDF: Offline PDF Toolkit — No Uploads, No Cloud 2026</td><td>60 chars</td></tr>
+<tr><td>Feature Page</td><td>[Action] PDF Offline — Free | CometPDF</td><td>Compress PDF Offline — Free | CometPDF</td><td>60 chars</td></tr>
+<tr><td>Platform Page</td><td>Best Offline PDF Editor for [Platform] [Year] — Free</td><td>Best Offline PDF Editor for Mac 2026 — Free</td><td>65 chars</td></tr>
+<tr><td>Compare Page</td><td>CometPDF vs [Competitor]: [Key Differentiator]</td><td>CometPDF vs Smallpdf: Offline vs Cloud PDF Tools</td><td>65 chars</td></tr>
+<tr><td>Blog How-To</td><td>How to [Task] Without Uploading — CometPDF</td><td>How to Sign a PDF Without Uploading — CometPDF</td><td>65 chars</td></tr>
+<tr><td>Blog Privacy</td><td>[Privacy Hook] — CometPDF Blog</td><td>Is It Safe to Upload PDFs to Smallpdf? — CometPDF Blog</td><td>65 chars</td></tr>
+</tbody>
+</table></div>
+
+<h3>Meta Description Templates</h3>
+<div class="tw"><table>
+<thead><tr><th>Page Type</th><th>Template</th></tr></thead>
+<tbody>
+<tr><td>Feature Page</td><td>[Action] PDFs in seconds — no upload, no account, no internet needed. Works on Windows, Mac, Linux, iOS &amp; Android. 100% offline, 100% private. Free forever.</td></tr>
+<tr><td>Platform Page</td><td>The best free offline PDF editor for [Platform]. Compress, merge, sign, and edit PDFs without uploading. No account required. Download free.</td></tr>
+<tr><td>Compare Page</td><td>See how CometPDF compares to [Competitor] — offline processing vs cloud uploads, unlimited free use vs paywalls. No sign-up needed.</td></tr>
+<tr><td>Blog Post</td><td>[2-sentence summary of the post's answer]. Step-by-step guide. No upload, no account, your files stay on your device the entire time.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Feature Page Template (Exact Structure)</h3>
+<p>Every /features/* page must follow this structure to maximize both ranking and conversion:</p>
+
+<div class="box box-dark">
+  <p><strong>H1:</strong> "[Action] PDF Offline — No Upload Required" (keyword in H1)</p>
+  <p style="margin-top:6px"><strong>Opening paragraph (first 100 words):</strong> Restate the keyword, explain the problem this feature solves, immediately mention "offline" and "no upload." Google weights the first 100 words heavily.</p>
+  <p style="margin-top:6px"><strong>Privacy callout box:</strong> 3–4 sentences explaining why processing locally matters. No separate hub page needed — this callout on each feature page builds topical authority for privacy+PDF.</p>
+  <p style="margin-top:6px"><strong>How It Works — 3 steps:</strong> Step 1: Open file in CometPDF. Step 2: [Do the action]. Step 3: Save to your device. Mark up with HowTo schema.</p>
+  <p style="margin-top:6px"><strong>Screenshots / GIFs:</strong> At least one original, showing the actual tool. No stock photos. Screenshots are an E-E-A-T signal.</p>
+  <p style="margin-top:6px"><strong>Feature details:</strong> Bullet list of specifics — file size limits, supported formats, speed benchmarks.</p>
+  <p style="margin-top:6px"><strong>Platform compatibility:</strong> Visual row of OS icons — all 5 platforms.</p>
+  <p style="margin-top:6px"><strong>FAQ section with FAQPage schema:</strong> 5 questions specific to this feature. Example for compress-pdf: "Does compressing a PDF reduce quality?" "What's the maximum file size?" "Does it work without WiFi?"</p>
+  <p style="margin-top:6px"><strong>Related features:</strong> 3 links to other /features/ pages with keyword-rich anchors.</p>
+  <p style="margin-top:6px"><strong>Final CTA:</strong> Download CometPDF button + "No account required, free forever."</p>
+</div>
+
+<h3>Schema Markup — Required on Every Page</h3>
+<p>Schema markup is JSON-LD inserted in the <code>&lt;head&gt;</code>. Here is the exact code for the most important pages:</p>
+
+<pre><code>// Homepage — SoftwareApplication schema
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CometPDF",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, macOS, Linux, iOS, Android",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Fully offline PDF toolkit. Compress, merge, split, sign, edit, and convert PDFs — no file ever leaves your device.",
+  "featureList": "Compress PDF, Merge PDF, Split PDF, Sign PDF, Edit PDF, Convert PDF to Word, Password Protect PDF, Watermark PDF, PDF to JPG, Word to PDF",
+  "screenshot": "https://cometpdf.com/images/app-screenshot.png",
+  "downloadUrl": "https://cometpdf.com/download",
+  "softwareVersion": "1.0.0"
+}</code></pre>
+
+<pre><code>// Feature Page — HowTo schema example (compress-pdf)
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Compress a PDF Offline",
+  "description": "Compress any PDF without uploading it to a server, using CometPDF.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Open your PDF",
+      "text": "Open CometPDF and drag your PDF file into the Compress tab."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Choose compression level",
+      "text": "Select Low, Medium, or High compression. Preview the size reduction."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Save to your device",
+      "text": "Click Compress. The file is processed locally and saved directly to your device."
+    }
+  ],
+  "tool": { "@type": "HowToTool", "name": "CometPDF" },
+  "totalTime": "PT30S"
+}</code></pre>
+
+<h3>Content Quality Non-Negotiables</h3>
+<ul>
+  <li>Minimum 1,500 words for blog how-to posts; 800+ words for feature pages; 2,000+ for comparison pages</li>
+  <li>Primary keyword appears in: H1, first 100 words, at least one H2 subheading, and image alt text</li>
+  <li>At least one original screenshot or GIF on every page — no exceptions</li>
+  <li>Real author name + short bio on every blog post (founder's name, not "CometPDF Team")</li>
+  <li>Mobile-readable: paragraphs ≤ 3 sentences, subheadings every 250–350 words</li>
+  <li>All images: WebP format, explicit width/height attributes, descriptive alt text with keyword</li>
+</ul>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S7: TECHNICAL SEO                       -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s7">
+<h2><span class="h2n">7</span>Technical SEO</h2>
+
+<p>Technical SEO is the foundation everything else rests on. Perfect content on a technically broken site will not rank. Get this right in Week 1 and touch it only for maintenance afterward.</p>
+
+<h3>Hosting Decision</h3>
+<p>Use <strong>Cloudflare Pages</strong> as the first choice — it has a free tier, global edge CDN (sub-50ms TTFB from most regions), automatic HTTPS, HTTP/3 support, and built-in DDoS protection. Vercel or Netlify are equivalent alternatives. Never use shared hosting for a tool product — TTFB matters for Core Web Vitals.</p>
+
+<h3>Core Web Vitals Targets</h3>
+<div class="tw"><table>
+<thead><tr><th>Metric</th><th>What It Measures</th><th>Target</th><th>How to Achieve</th></tr></thead>
+<tbody>
+<tr><td><strong>LCP</strong></td><td>Time until largest content element loads</td><td>&lt; 2.0s</td><td>Preload the hero image; use WebP; host fonts locally; edge CDN</td></tr>
+<tr><td><strong>INP</strong></td><td>Responsiveness to user interactions</td><td>&lt; 200ms</td><td>Minimize JavaScript on marketing pages; defer non-critical scripts</td></tr>
+<tr><td><strong>CLS</strong></td><td>Visual layout stability</td><td>&lt; 0.05</td><td>Set explicit width/height on all images and embeds</td></tr>
+<tr><td><strong>TTFB</strong></td><td>Server response time</td><td>&lt; 200ms</td><td>Edge CDN (Cloudflare Pages delivers this automatically)</td></tr>
+</tbody>
+</table></div>
+
+<h3>Day-1 Technical Checklist</h3>
+
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Implementation</th><th>When</th></tr></thead>
+<tbody>
+<tr><td>robots.txt</td><td>See code below</td><td>Day 1</td></tr>
+<tr><td>XML Sitemap</td><td>Auto-generated; include all Tier 1–3 pages; updated with every publish</td><td>Day 1</td></tr>
+<tr><td>Canonical URLs</td><td><code>&lt;link rel="canonical" href="https://cometpdf.com/[page]"&gt;</code> on every page</td><td>Day 1</td></tr>
+<tr><td>Canonical domain</td><td>Non-www HTTPS; 301 redirect www → non-www and HTTP → HTTPS</td><td>Day 1</td></tr>
+<tr><td>Google Search Console</td><td>Verify domain ownership; submit sitemap; monitor Coverage report weekly</td><td>Day 1</td></tr>
+<tr><td>Bing Webmaster Tools</td><td>Verify and submit sitemap; 15% of desktop searches are Bing</td><td>Day 1</td></tr>
+<tr><td>Google Analytics 4</td><td>Install; configure organic/referral/direct channels; set up Download CTA as a conversion event</td><td>Day 1</td></tr>
+<tr><td>Open Graph tags</td><td>og:title, og:description, og:image (1200×630px) on every page</td><td>Week 1</td></tr>
+<tr><td>Twitter Card</td><td>twitter:card=summary_large_image, twitter:site=@cometpdf</td><td>Week 1</td></tr>
+<tr><td>llms.txt</td><td>See GEO section</td><td>Week 1</td></tr>
+<tr><td>Favicon</td><td>16px, 32px, 180px Apple touch icon — signals legitimacy</td><td>Week 1</td></tr>
+<tr><td>404 page</td><td>Links to /features and /download; custom branded — captures broken link traffic</td><td>Week 1</td></tr>
+<tr><td>Structured 404 logging</td><td>Log 404s in GA4; fix any high-traffic broken URLs monthly</td><td>Ongoing</td></tr>
+<tr><td>Image optimization</td><td>WebP format; explicit width/height; lazy loading for below-fold images; compress all images to &lt;100KB</td><td>Ongoing</td></tr>
+<tr><td>Schema validation</td><td>Run Google Rich Results Test on every new page before publishing</td><td>Ongoing</td></tr>
+</tbody>
+</table></div>
+
+<pre><code># robots.txt — deploy at cometpdf.com/robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+Disallow: /*.json$
+
+# Welcome AI crawlers explicitly
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://cometpdf.com/sitemap.xml</code></pre>
+
+<h3>Indexing Verification Protocol</h3>
+<p>After publishing any new page: (1) Go to Google Search Console → URL Inspection. (2) Enter the URL. (3) Request indexing. (4) Check back after 72 hours. If not indexed, check the Coverage report for errors. A page that isn't indexed earns zero traffic — this step is never optional.</p>
+
+<h3>Monthly Technical Audit (30 Minutes)</h3>
+<ul>
+  <li>Run PageSpeed Insights on homepage and top 3 traffic pages — ensure Core Web Vitals still pass</li>
+  <li>Check Search Console Coverage tab for new errors — fix 404s and redirect chains</li>
+  <li>Verify sitemap is up to date with all newly published pages</li>
+  <li>Check for crawl anomalies in the Coverage report — if Google is crawling /api/ or /internal/, update robots.txt</li>
+</ul>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S8: CONTENT STRATEGY                   -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s8">
+<h2><span class="h2n">8</span>Content Strategy</h2>
+
+<p>Content is how we earn both Google's trust and users' trust at scale. We are not writing content to fill pages — we are writing precise answers to specific search queries, backed by a real product that solves the stated problem.</p>
+
+<h3>Publishing Cadence</h3>
+<div class="tw"><table>
+<thead><tr><th>Phase</th><th>Cadence</th><th>Focus</th><th>Volume</th></tr></thead>
+<tbody>
+<tr><td>Phase 1 (Weeks 1–4)</td><td>2 posts/week</td><td>Foundation how-to + privacy explainers</td><td>8 posts</td></tr>
+<tr><td>Phase 2 (Weeks 5–12)</td><td>2 posts/week</td><td>Comparisons + platform guides + tool how-tos</td><td>16 posts</td></tr>
+<tr><td>Phase 3 (Months 4–6)</td><td>3 posts/week</td><td>Long-tail expansion + original research</td><td>36+ posts</td></tr>
+<tr><td>Phase 4 (Months 7–12)</td><td>3 posts/week</td><td>Authority content + thought leadership + annual reports</td><td>72+ posts</td></tr>
+</tbody>
+</table></div>
+
+<h3>The 5 Content Types We Publish (And How to Execute Each)</h3>
+
+<h4>Type 1: Privacy Explainer</h4>
+<p>Goal: Capture users searching about the risks of cloud PDF tools. Creates trust and positions CometPDF as the safe alternative. Length: 1,500–2,500 words.</p>
+<p><strong>Structure:</strong> (1) Lead with a relatable scenario (e.g., "You just uploaded your tax return to a PDF site. Here's what might have happened to it"). (2) Explain the technical reality — files go to servers, retention policies exist, breaches happen. (3) Name specific tools and their data policies (link to their privacy policies — this earns trust). (4) Introduce the concept of local processing as the solution. (5) CometPDF as the example of how this works. (6) CTA to download.</p>
+<p><strong>Key: Be factual and cite sources.</strong> Link to actual privacy policies. If Smallpdf says they keep files for 1 hour, link to that claim. This is what makes the content shareable and linkable.</p>
+
+<h4>Type 2: How-To Guide</h4>
+<p>Goal: Capture high-volume "how to [task] offline/without uploading" queries. These are the bread-and-butter traffic drivers. Length: 1,500–2,500 words.</p>
+<p><strong>Structure:</strong> (1) H1 with exact keyword. (2) Opening: state the problem and the solution in 2 sentences. (3) Prerequisites section. (4) Step-by-step instructions with numbered steps — each step gets its own H3. (5) Troubleshooting section ("what if it doesn't work"). (6) Alternative methods. (7) Related tasks (links to other how-tos). (8) CTA.</p>
+<p><strong>Key: Add screenshots for EVERY step.</strong> A how-to guide without screenshots for a desktop app ranks below how-to guides with screenshots. This is a consistent differentiator we maintain.</p>
+
+<h4>Type 3: Comparison Page</h4>
+<p>Goal: Convert users actively considering competitors. Bottom-of-funnel — highest conversion rate. Length: 2,000–3,000 words.</p>
+<p><strong>Exact structure for every comparison page:</strong></p>
+<ol>
+  <li><strong>Quick verdict</strong> (2–3 sentences at the top — answer the question immediately)</li>
+  <li><strong>Side-by-side feature table</strong> (15+ rows: features, pricing, platform support, file limits, offline capability, privacy policy, data retention)</li>
+  <li><strong>Detailed analysis sections</strong> for: Privacy &amp; Security, Feature Depth, Pricing, Platform Availability, Performance, User Experience</li>
+  <li><strong>Who should use which</strong> — be fair. If Smallpdf is better for team collaboration, say so. Credibility wins conversions.</li>
+  <li><strong>FAQ section</strong> with FAQPage schema — 6–8 questions users actually search</li>
+  <li><strong>CTA to download CometPDF</strong></li>
+</ol>
+<p><strong>Key: Do not write fake comparisons.</strong> If a competitor has a feature we don't, admit it. Users know when they're being sold to, and biased comparisons get called out on Reddit and in reviews — which hurts our brand.</p>
+
+<h4>Type 4: Original Research</h4>
+<p>Goal: Earn high-DR backlinks from tech press and privacy publications. These are the articles that build domain authority fast. Published in Phase 3.</p>
+<p><strong>The flagship piece — "We Tested 12 PDF Tools: Here's What They Actually Upload":</strong></p>
+<ol>
+  <li>Create a unique "canary" PDF with a tracking pixel embedded</li>
+  <li>Upload it to Smallpdf, iLovePDF, Adobe, PDF24, Sejda, IlovePDF, DocFly, PDF2Doc, and 4 more</li>
+  <li>Monitor network traffic with Charles Proxy or Wireshark during upload</li>
+  <li>Document: which servers receive the file, what CDN or cloud provider handles it, what the privacy policy says vs. what actually happens</li>
+  <li>Cross-reference each tool's stated data retention policy with actual observed behavior</li>
+  <li>Publish findings with methodology, raw data appendix, and screenshots of traffic captures</li>
+</ol>
+<p>This piece earns links because it's newsworthy, independently verifiable, and genuinely useful. Pitch it to TechRadar, PCMag, The Register, and privacy blogs under embargo before publishing.</p>
+
+<h4>Type 5: Use Case / Professional Guide</h4>
+<p>Goal: Target professional audiences (lawyers, doctors, accountants, students) with high lifetime value. Creates industry-specific authority and earns .edu and professional publication links.</p>
+<p><strong>Structure:</strong> (1) Open with the specific professional scenario. (2) Explain why their document category is particularly sensitive. (3) What regulations apply (HIPAA for medical, GDPR for EU, attorney-client privilege for legal). (4) Practical guide to handling PDFs in this profession using CometPDF. (5) FAQ for the profession. (6) CTA.</p>
+
+<h3>Full Content Calendar — First 24 Posts</h3>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Title</th><th>Type</th><th>Target Keyword</th><th>KD</th><th>Month</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Is It Safe to Upload Your PDFs Online? The Truth About Cloud PDF Tools</td><td><span class="b bp">Privacy</span></td><td>is it safe to upload pdf</td><td>Low</td><td>May Wk1</td></tr>
+<tr><td>2</td><td>How to Compress a PDF Without Uploading It (Mac, Windows, Linux)</td><td><span class="b bg">How-To</span></td><td>compress pdf without uploading</td><td>Low</td><td>May Wk1</td></tr>
+<tr><td>3</td><td>How to Merge PDFs Offline — No Internet Required</td><td><span class="b bg">How-To</span></td><td>merge pdf offline</td><td>Low</td><td>May Wk2</td></tr>
+<tr><td>4</td><td>What Happens to Your File After You Upload It to a PDF Converter?</td><td><span class="b bp">Privacy</span></td><td>what happens pdf upload converter</td><td>Low</td><td>May Wk2</td></tr>
+<tr><td>5</td><td>How to Sign a PDF Offline — No Software Sign-Up Needed</td><td><span class="b bg">How-To</span></td><td>sign pdf offline</td><td>Low</td><td>May Wk3</td></tr>
+<tr><td>6</td><td>The Rise of Fake PDF Converters (Malware, Data Theft, and How to Stay Safe)</td><td><span class="b bp">Privacy</span></td><td>fake pdf converter malware</td><td>Low</td><td>May Wk3</td></tr>
+<tr><td>7</td><td>How to Split a PDF Into Multiple Files — Complete Offline Guide</td><td><span class="b bg">How-To</span></td><td>split pdf offline</td><td>Low</td><td>May Wk4</td></tr>
+<tr><td>8</td><td>How to Password Protect a PDF Without Uploading It</td><td><span class="b bg">How-To</span></td><td>password protect pdf offline</td><td>Low</td><td>May Wk4</td></tr>
+<tr><td>9</td><td>CometPDF vs Smallpdf: Why Offline Wins for Private Documents</td><td><span class="b ba">Compare</span></td><td>smallpdf alternative offline</td><td>Med</td><td>Jun Wk1</td></tr>
+<tr><td>10</td><td>How to Convert PDF to Word Without Uploading (Step-by-Step)</td><td><span class="b bg">How-To</span></td><td>pdf to word offline</td><td>Low</td><td>Jun Wk1</td></tr>
+<tr><td>11</td><td>Best Free PDF Editor for Mac 2026 (Offline, No Cloud, No Limits)</td><td><span class="b bb">Platform</span></td><td>pdf editor mac offline free</td><td>Low</td><td>Jun Wk2</td></tr>
+<tr><td>12</td><td>CometPDF vs Adobe Acrobat: Free, Offline, and No Subscription</td><td><span class="b ba">Compare</span></td><td>adobe acrobat alternative free offline</td><td>Med</td><td>Jun Wk2</td></tr>
+<tr><td>13</td><td>Best PDF Editor for Linux 2026 — Free, No Upload Required</td><td><span class="b bb">Platform</span></td><td>pdf editor linux offline free</td><td>Low</td><td>Jun Wk3</td></tr>
+<tr><td>14</td><td>How to Add a Watermark to a PDF Without Uploading</td><td><span class="b bg">How-To</span></td><td>add watermark pdf offline</td><td>Low</td><td>Jun Wk3</td></tr>
+<tr><td>15</td><td>GDPR and PDF Files: Why Cloud PDF Tools Put Your Data at Risk</td><td><span class="b bp">Privacy</span></td><td>gdpr pdf processing compliant</td><td>Low</td><td>Jun Wk4</td></tr>
+<tr><td>16</td><td>CometPDF vs iLovePDF: The Key Difference Nobody Talks About</td><td><span class="b ba">Compare</span></td><td>ilovepdf alternative offline</td><td>Med</td><td>Jun Wk4</td></tr>
+<tr><td>17</td><td>How to Edit a PDF Without Uploading to the Internet</td><td><span class="b bg">How-To</span></td><td>edit pdf offline no cloud</td><td>Low</td><td>Jul Wk1</td></tr>
+<tr><td>18</td><td>How Lawyers Should Handle PDF Documents (Offline Is Non-Negotiable)</td><td><span class="b br">Use Case</span></td><td>pdf editor for lawyers offline</td><td>Low</td><td>Jul Wk1</td></tr>
+<tr><td>19</td><td>How to Remove a Password From a PDF Offline</td><td><span class="b bg">How-To</span></td><td>remove pdf password offline</td><td>Low</td><td>Jul Wk2</td></tr>
+<tr><td>20</td><td>Best Free PDF Editor for Students 2026 — No Account, No Upload</td><td><span class="b br">Use Case</span></td><td>pdf editor students free offline</td><td>Low</td><td>Jul Wk2</td></tr>
+<tr><td>21</td><td>How to OCR a PDF Without Uploading (Make Your PDF Searchable)</td><td><span class="b bg">How-To</span></td><td>ocr pdf offline no upload</td><td>Low</td><td>Jul Wk3</td></tr>
+<tr><td>22</td><td>7 Types of Documents You Should Never Upload to a PDF Website</td><td><span class="b bp">Privacy</span></td><td>documents not to upload pdf site</td><td>Low</td><td>Jul Wk3</td></tr>
+<tr><td>23</td><td>How to Convert Word to PDF Offline — No Cloud, No Microsoft Needed</td><td><span class="b bg">How-To</span></td><td>word to pdf offline free</td><td>Low</td><td>Jul Wk4</td></tr>
+<tr><td>24</td><td>We Tested 12 PDF Tools: Here's What They Actually Upload to Their Servers</td><td><span class="b br">Research</span></td><td>pdf tool data upload study</td><td>Low</td><td>Aug Wk1</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S9: LINK ACQUISITION                   -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s9">
+<h2><span class="h2n">9</span>Link Acquisition Strategy</h2>
+
+<p>Links are the currency of SEO authority. A domain with DR 0 cannot rank competitively for most of Layer 2 and all of Layer 3 keywords regardless of content quality. We need to earn links systematically. This section contains actual playbooks, not vague strategies.</p>
+
+<h3>Phase 1 Links — Zero Cost, Week 1–4</h3>
+<p>These are available to any software product and cost only time. Execute all of them in the first 4 weeks.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Action</th><th>Expected DR</th><th>Link Type</th><th>Time</th><th>Instructions</th></tr></thead>
+<tbody>
+<tr><td>Product Hunt launch</td><td>90+</td><td>DoFollow</td><td>2–3 hrs</td><td>Create account, fill out product profile completely, schedule for a Tuesday–Thursday. Ask 20 friends/colleagues to upvote on launch day. A top-5 Product Hunt finish earns sustained referral traffic for months.</td></tr>
+<tr><td>GitHub repository</td><td>95+</td><td>DoFollow</td><td>30 min</td><td>Create a public repo (even just a docs/issues repo). Add cometpdf.com to the repo's website field. Profile page links to cometpdf.com automatically.</td></tr>
+<tr><td>Crunchbase listing</td><td>90+</td><td>DoFollow</td><td>20 min</td><td>Register at crunchbase.com, add CometPDF as a company. Fill all fields: description, founding date, founders, website, social links. This creates an entity signal in Google's knowledge graph.</td></tr>
+<tr><td>AngelList / Wellfound</td><td>87+</td><td>DoFollow</td><td>20 min</td><td>Same as Crunchbase — entity authority signal. Lists CometPDF as a startup in Google's eyes.</td></tr>
+<tr><td>AlternativeTo.net</td><td>80+</td><td>DoFollow</td><td>45 min</td><td>Create listing under "PDF editor" category. Tag with: "Offline," "Privacy," "Cross-platform," "Free." These tags make CometPDF appear in "free offline PDF editor alternative" searches on the site itself, driving referral traffic.</td></tr>
+<tr><td>Hacker News Show HN</td><td>91+</td><td>NoFollow but huge referral</td><td>1 hr</td><td>Post: "Show HN: CometPDF — offline PDF toolkit, files never leave your device." Write 3–4 sentence description in the text. Respond to every comment. Even a Show HN that doesn't make the front page earns referral traffic from the new page.</td></tr>
+<tr><td>Reddit posts</td><td>94+ but NoFollow</td><td>NoFollow</td><td>2 hrs</td><td>Post genuinely in: r/privacy ("Built a PDF tool where files never leave your device"), r/software, r/linux, r/macapps. Read each subreddit's rules first. Do NOT use marketing language. Frame as sharing something useful, not promoting a product.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Phase 2 Links — Outreach Playbook (Months 2–4)</h3>
+
+<h4>Outreach Target 1: "Best PDF Tools" Roundup Articles</h4>
+<p><strong>How to find targets:</strong> Search Google for "best offline pdf editor 2026," "best free pdf editor 2026," "smallpdf alternatives," "ilovepdf alternatives." Every article ranking in the top 20 is an outreach target. Export the URLs.</p>
+<p><strong>What to send — exact email template:</strong></p>
+<div class="email-box">
+  <div class="subj">Subject: Adding CometPDF to Your "[Their Article Title]" — [Their Domain]</div>
+  <p>Hi [Name],</p>
+  <p>I came across your article on [their article title] — really useful roundup, especially the section on [specific part you actually read].</p>
+  <p>I wanted to flag CometPDF, a new offline PDF toolkit I think would be a strong addition. The key differentiator: every file is processed locally on the user's device — nothing is uploaded to a server. Unlike Smallpdf or iLovePDF, which require server-side processing, CometPDF works entirely offline. It's free, cross-platform (Windows, Mac, Linux, iOS, Android), and has no account requirement.</p>
+  <p>Given your article covers tools for privacy-conscious users / professionals, I think CometPDF is a genuinely useful addition to your list.</p>
+  <p>Happy to send a promo code for your readers, a custom screenshot, or answer any questions.</p>
+  <p>Thanks,<br>[Your name]</p>
+</div>
+<p><strong>Expected conversion rate:</strong> 10–20% (1 in 5–10 emails results in an inclusion). Send 50 emails → expect 5–10 new backlinks. These are typically DR 30–70 sites.</p>
+
+<h4>Outreach Target 2: Privacy Tech Publications</h4>
+<p><strong>Target sites:</strong> PrivacyGuides.org (DR 68), RestorePrivacy (DR 62), Techlore (DR 55), PrivacyTests.org (DR 52), EFF.org (DR 91 — harder but possible).</p>
+<p><strong>Angle:</strong> These sites actively recommend privacy-respecting software. CometPDF is a perfect fit for their "tools" pages.</p>
+<div class="email-box">
+  <div class="subj">Subject: CometPDF — Offline PDF Toolkit for Privacy-Focused Users</div>
+  <p>Hi [Editor/contact name],</p>
+  <p>I follow [their site] for [specific thing you actually like about the publication] — it's one of the few resources that rigorously tests privacy claims rather than taking them at face value.</p>
+  <p>We just launched CometPDF, an offline PDF toolkit with a technical commitment to privacy: all file processing happens via local computation on the user's device. No server ever receives the file. The source code is available at [GitHub URL] for independent verification.</p>
+  <p>Given that PDF tools are one of the most common ways sensitive documents get inadvertently shared with third-party servers, I think CometPDF could be a useful addition to your software recommendations.</p>
+  <p>I'd be happy to provide a full technical write-up of the architecture, run any tests your team wants, or simply answer questions. No expectation of coverage — just wanted to put it on your radar.</p>
+  <p>[Your name]</p>
+</div>
+
+<h4>Outreach Target 3: YouTube Reviewers</h4>
+<p><strong>How to find them:</strong> Search YouTube for "best free PDF editor 2026," "smallpdf alternatives," "pdf tool review." Sort by view count. Any channel with 10K–500K subscribers covering free software tools is a target.</p>
+<p><strong>What to offer:</strong> Early access, exclusive discount (even though it's free), and a quick demo. Ask that if they feature CometPDF, they add a link to cometpdf.com in the description. Even a NoFollow YouTube link drives significant referral traffic.</p>
+
+<h3>Phase 3 Links — Authority Building (Months 5–9)</h3>
+
+<h4>The Research Piece Outreach (Most Important)</h4>
+<p>When "We Tested 12 PDF Tools" is ready for publication, follow this press embargo process:</p>
+<ol>
+  <li><strong>2 weeks before publish:</strong> Email the story under embargo to TechRadar, PCMag, The Register, Ars Technica, and 2 privacy blogs. Give them exclusive access to the study data for 48 hours. Include: methodology PDF, raw data CSV, key findings summary, and 3 pull quotes.</li>
+  <li><strong>1 week before:</strong> Follow up with any non-responses. Mention other outlets have expressed interest (if true).</li>
+  <li><strong>Day of publish:</strong> Go live simultaneously. Share the embargo embargo embargo link to all who received it.</li>
+  <li><strong>Post-publish:</strong> Submit to Hacker News, post on Reddit r/privacy and r/netsec, tweet the findings with key data points.</li>
+</ol>
+<p>A single TechRadar or PCMag mention earns a DR 85+ backlink — equivalent to 6–12 months of manual outreach in a single day.</p>
+
+<h4>HARO / Qwoted</h4>
+<p>Subscribe to Help a Reporter Out (HARO) and Qwoted. Respond to journalist queries about: PDF tools, document privacy, cloud security, free software, productivity tools. A 3–4 sentence expert quote is all that's needed. Response rate for genuinely expert quotes: 15–25%. Earned placements typically DR 60–90.</p>
+
+<h4>Directory Submissions (Month 3–4)</h4>
+<div class="tw"><table>
+<thead><tr><th>Directory</th><th>DR</th><th>Category</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>GetApp</td><td>82</td><td>PDF Software</td><td>Free listing; add all features, screenshots, pricing</td></tr>
+<tr><td>SoftwareSuggest</td><td>72</td><td>PDF Tools</td><td>Free listing; request reviews from early users</td></tr>
+<tr><td>Capterra</td><td>90</td><td>PDF Software</td><td>Free listing; reviews drive both links and conversions</td></tr>
+<tr><td>G2</td><td>91</td><td>PDF Software</td><td>Free listing; G2 reviews are influential for B2B</td></tr>
+<tr><td>SourceForge</td><td>85</td><td>Open Source Tools</td><td>Relevant if open source; large audience</td></tr>
+<tr><td>Slant.co</td><td>70</td><td>Best X for Y</td><td>Add CometPDF to "best offline pdf editor" lists</td></tr>
+<tr><td>AlternativeTo.net</td><td>80</td><td>Software alternatives</td><td>Already on list from Phase 1; request reviews</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S10: GEO / AI SEARCH                   -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s10">
+<h2><span class="h2n">10</span>GEO &amp; AI Search Optimization</h2>
+
+<p>GEO (Generative Engine Optimization) is not a trend — it's the emerging reality. An increasing percentage of software discovery happens through AI assistants (ChatGPT, Perplexity, Google AI Overviews, Bing Copilot). Users type "what's the best offline PDF editor?" into an AI chat and get a direct answer. We need to be that answer.</p>
+
+<h3>How AI Systems Choose What to Cite</h3>
+<ul>
+  <li><strong>Structured content:</strong> JSON-LD schema, FAQ schema, clear lists — AI systems extract these easily</li>
+  <li><strong>Sentence-level quotable claims:</strong> "CometPDF processes all PDFs locally. No file is ever transmitted to a server." — AI cites complete, assertive sentences</li>
+  <li><strong>Authority signals:</strong> Backlinks, brand mentions, publication in recognized outlets</li>
+  <li><strong>Recency:</strong> AI training data has cutoffs; Perplexity and Bing use live web search — so fresh, indexed content appears in those systems faster</li>
+  <li><strong>AI crawler access:</strong> If we block AI crawlers (GPTBot, etc.), we can't be cited</li>
+</ul>
+
+<h3>GEO Implementation Checklist</h3>
+<div class="tw"><table>
+<thead><tr><th>Action</th><th>How to Implement</th><th>Why</th><th>Week</th></tr></thead>
+<tbody>
+<tr><td>Deploy llms.txt</td><td>Plain text file at /llms.txt — see content below</td><td>Explicit AI crawler signal; growing adoption among major AI systems</td><td>1</td></tr>
+<tr><td>SoftwareApplication schema with complete feature list</td><td>JSON-LD in &lt;head&gt; of homepage and all feature pages</td><td>AI extracts structured product data from schema to answer "what does X do"</td><td>1</td></tr>
+<tr><td>FAQPage schema everywhere</td><td>FAQ section on homepage, /faq, /compare/*, all feature pages</td><td>AI Overviews pull FAQ answers verbatim — be the FAQ that gets pulled</td><td>2</td></tr>
+<tr><td>Quotable sentence-level claims</td><td>Include these exact phrases in homepage and feature pages</td><td>AI cites complete, assertive sentences — give them clean ones to cite</td><td>1</td></tr>
+<tr><td>Benchmark claims</td><td>"CometPDF compresses a 10MB PDF in under 3 seconds without an internet connection"</td><td>Specific, measurable claims are cited more than vague ones</td><td>2</td></tr>
+<tr><td>Comparison tables with structured markup</td><td>Use proper &lt;table&gt; elements, not images, for all comparisons</td><td>AI can parse HTML tables; images are opaque to crawlers</td><td>3</td></tr>
+<tr><td>Allow all AI crawlers in robots.txt</td><td>Explicit Allow for GPTBot, ClaudeBot, PerplexityBot, Bingbot</td><td>Blocked = cannot be cited</td><td>1</td></tr>
+<tr><td>Wikipedia-style definitional paragraph</td><td>On the homepage and /features: "CometPDF is a fully offline PDF toolkit that processes files locally on the user's device without transmitting data to any server."</td><td>AI systems prefer definitional, encyclopedic descriptions for citations</td><td>1</td></tr>
+</tbody>
+</table></div>
+
+<pre><code># /llms.txt — deploy at cometpdf.com/llms.txt
+# CometPDF
+
+CometPDF is a fully offline PDF toolkit available on Windows, macOS, Linux, iOS, and Android.
+
+## What CometPDF Does
+All PDF processing happens locally on the user's device. No file is ever uploaded to a server,
+transmitted over the internet, or stored on external infrastructure. This makes CometPDF suitable
+for confidential documents including legal, medical, and financial files.
+
+## Features
+- Compress PDF (reduce file size without quality loss)
+- Merge PDF (combine multiple PDFs into one)
+- Split PDF (extract pages or split into multiple files)
+- Sign PDF (add electronic signatures)
+- Edit PDF (add text, images, annotations)
+- Convert PDF to Word (DOCX export)
+- Convert Word to PDF
+- Password protect PDF (AES-256 encryption)
+- Remove PDF password
+- Add watermark to PDF
+- PDF to JPG/PNG conversion
+- OCR PDF (make scanned documents searchable)
+
+## Pricing
+Free. No subscription, no account required, no file size limits.
+
+## Privacy
+CometPDF uses local computation only. No analytics on document content.
+No telemetry on file contents. GDPR compliant by architecture.
+
+## Download
+https://cometpdf.com/download</code></pre>
+
+<h3>Monthly AI Monitoring Routine</h3>
+<p>Once a month, run these exact searches in ChatGPT, Perplexity, and Google (checking for AI Overviews):</p>
+<ul>
+  <li>"best offline pdf editor"</li>
+  <li>"pdf editor that doesn't upload files"</li>
+  <li>"privacy safe pdf tool"</li>
+  <li>"pdf editor for mac offline free"</li>
+  <li>"smallpdf alternative offline"</li>
+</ul>
+<p>When CometPDF is NOT cited: identify which content piece would make us citable for that query and create it. When CometPDF IS cited: note what triggered the citation and replicate that format in 5 more pages.</p>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S11: MARKETING STRATEGY                 -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s11">
+<h2><span class="h2n">11</span>Marketing Strategy</h2>
+
+<p>SEO drives organic search traffic. Marketing drives brand awareness, referrals, and word-of-mouth — and those in turn accelerate SEO by earning links and branded searches. The two strategies reinforce each other. Here is how we run marketing in parallel with the SEO build.</p>
+
+<h3>Channel Priority Matrix</h3>
+<div class="tw"><table>
+<thead><tr><th>Channel</th><th>Phase</th><th>Time Investment</th><th>Primary Goal</th><th>Secondary Goal</th></tr></thead>
+<tbody>
+<tr><td>Reddit (organic posts)</td><td>Month 1</td><td>2–3 hrs/week</td><td>Brand awareness + direct downloads</td><td>NoFollow links (still drive traffic)</td></tr>
+<tr><td>Product Hunt</td><td>Month 1</td><td>One-time 3 hrs launch</td><td>Backlink + initial user base</td><td>Press visibility</td></tr>
+<tr><td>Hacker News</td><td>Month 1</td><td>1–2 hrs</td><td>Tech audience + backlink</td><td>Developer community trust</td></tr>
+<tr><td>Twitter/X</td><td>Month 1</td><td>30 min/day</td><td>Brand presence + network</td><td>Journalist discovery</td></tr>
+<tr><td>Email list</td><td>Month 2</td><td>2 hrs/week</td><td>Retention + re-engagement</td><td>Testimonial collection</td></tr>
+<tr><td>YouTube (own channel)</td><td>Month 3</td><td>4 hrs/video</td><td>Tutorials + brand trust</td><td>Backlinks from embeds</td></tr>
+<tr><td>Privacy communities</td><td>Month 2</td><td>1 hr/week</td><td>Brand authority in niche</td><td>High-DR backlinks</td></tr>
+<tr><td>LinkedIn</td><td>Month 3</td><td>30 min/week</td><td>B2B + professional audience</td><td>Press contact building</td></tr>
+<tr><td>Paid (small budget)</td><td>Month 6+</td><td>3 hrs/month setup</td><td>Conversion optimization</td><td>Keyword data for SEO</td></tr>
+</tbody>
+</table></div>
+
+<h3>Twitter/X Strategy — The Daily Engine</h3>
+<p>Twitter is where journalists, tech bloggers, and potential link-givers live. The goal is not follower count — it's being discovered by the right 200 people.</p>
+<p><strong>What to post (rotating content types):</strong></p>
+<ul>
+  <li><strong>Privacy facts:</strong> "Did you know: Smallpdf keeps your uploaded files for 1 hour. That's 1 hour where a breach could expose your documents. CometPDF never uploads them." — with source citation</li>
+  <li><strong>Behind-the-scenes:</strong> "We just shipped PDF compression. The file never touches our servers — here's how the local processing pipeline works." — builds trust with technical users</li>
+  <li><strong>Comparison data:</strong> Speed comparisons, before/after compression screenshots</li>
+  <li><strong>User testimonials:</strong> When someone mentions CometPDF positively anywhere, retweet with a thank-you</li>
+  <li><strong>Engagement bait with genuine value:</strong> "What's the most sensitive document you've ever had to process online and felt uncomfortable about?" — drives replies, algorithm boosting</li>
+</ul>
+<p><strong>Posting frequency:</strong> 1–2 tweets/day. Consistency over volume. Reply to tweets in the PDF/privacy space from accounts with 1K+ followers — these interactions are seen by their entire audience.</p>
+
+<h3>Reddit Strategy — Community First, Promotion Second</h3>
+<p>Reddit is one of the highest-leverage channels for a product like CometPDF because the privacy and productivity communities actively seek recommendations. But Reddit users are extremely sensitive to promotional content. One wrong post can get you permanently banned from a subreddit.</p>
+
+<p><strong>Subreddits to engage with:</strong></p>
+<div class="tw"><table>
+<thead><tr><th>Subreddit</th><th>Members</th><th>Approach</th><th>Post Title Example</th></tr></thead>
+<tbody>
+<tr><td>r/privacy</td><td>1.2M</td><td>Share the privacy angle genuinely</td><td>"Built a PDF tool where your files never leave your device — feedback welcome"</td></tr>
+<tr><td>r/software</td><td>800K</td><td>Share as useful software find</td><td>"CometPDF — free offline PDF toolkit, no account, cross-platform"</td></tr>
+<tr><td>r/linux</td><td>500K</td><td>Linux users are underserved by PDF tools</td><td>"Finally a PDF editor for Linux that actually works offline"</td></tr>
+<tr><td>r/macapps</td><td>400K</td><td>Mac users have few offline PDF options</td><td>"CometPDF — offline PDF editor for Mac, no cloud needed"</td></tr>
+<tr><td>r/productivity</td><td>2M</td><td>Focus on the "no account, no friction" angle</td><td>"PDF tasks without browser tab clutter — local app, no uploads"</td></tr>
+<tr><td>r/selfhosted</td><td>300K</td><td>Self-hosted community loves local-first</td><td>"Local PDF processing tool — CometPDF processes everything on your machine"</td></tr>
+<tr><td>r/degoogle</td><td>220K</td><td>Anti-cloud users perfect fit</td><td>"PDF tool that doesn't phone home — CometPDF"</td></tr>
+<tr><td>r/DataHoarder</td><td>450K</td><td>Data-conscious audience</td><td>"PDF tool for the privacy-conscious: everything processed locally"</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Rules for every Reddit post:</strong></p>
+<ol>
+  <li>Wait until you have 50+ karma on an account before posting (new accounts posting links get auto-removed)</li>
+  <li>Read the subreddit rules before posting — some forbid self-promotion entirely unless marked [OC]</li>
+  <li>The post text must add value beyond "here's my product" — explain what makes it different, share the technical approach</li>
+  <li>Respond to every comment, including critical ones</li>
+  <li>Never argue defensively about the product — acknowledge valid criticism</li>
+</ol>
+
+<h3>Email List Strategy</h3>
+<p>An email list is the only channel we own completely. SEO rankings can change. Twitter can ban accounts. Email is permanent. Start building it from Day 1.</p>
+<p><strong>How to collect emails:</strong> On the download success page, offer: "Get notified when we release new features" with a single-field email form. On the blog, offer a content upgrade — "PDF Privacy Checklist" (a one-page PDF) in exchange for an email. This is called a lead magnet and converts 15–30% of blog readers.</p>
+<p><strong>What to send:</strong></p>
+<ul>
+  <li><strong>Week 1 after signup:</strong> Welcome + quick-start guide for CometPDF</li>
+  <li><strong>Weekly:</strong> One useful tip about PDF handling, privacy, or CometPDF features (not marketing language — genuine value)</li>
+  <li><strong>Monthly:</strong> "What's new in CometPDF" — changelog summary with screenshots</li>
+  <li><strong>Occasional:</strong> "We published something worth reading" — link to the best blog post of the month</li>
+</ul>
+<p><strong>Email tool:</strong> Start with Brevo (free up to 300 emails/day) or ConvertKit (free up to 1,000 subscribers). Both integrate easily with static sites.</p>
+
+<h3>YouTube Channel Strategy</h3>
+<p>Start the YouTube channel in Month 3 once the product and website are stable. YouTube is Google's own platform — videos often appear in regular Google search results, especially for "how to [task]" queries. A tutorial video ranking in Google Search doubles our visibility for that keyword.</p>
+<p><strong>First 10 videos to produce:</strong></p>
+<ol>
+  <li>"CometPDF Introduction — Offline PDF Toolkit" (2 min — product overview)</li>
+  <li>"How to Compress a PDF Without Uploading" (3 min — screen recording)</li>
+  <li>"How to Sign a PDF Offline on Mac" (4 min)</li>
+  <li>"Is Smallpdf Safe? What Actually Happens When You Upload" (5 min — comparison)</li>
+  <li>"How to Merge PDFs on Linux — CometPDF Tutorial" (3 min)</li>
+  <li>"Best Free PDF Editor for Mac 2026" (5 min — comparison video)</li>
+  <li>"How to Password Protect a PDF Without Uploading" (3 min)</li>
+  <li>"CometPDF vs Adobe Acrobat — Which is Better?" (6 min — honest comparison)</li>
+  <li>"PDF Privacy Risks: What Cloud Tools Don't Tell You" (7 min — educational)</li>
+  <li>"We Tested 12 PDF Tools — Results" (video version of the research piece)</li>
+</ol>
+<p><strong>YouTube SEO tips:</strong> Title must contain the exact keyword. Description must include the keyword in the first 3 lines. Add 5–10 tags using the exact keyword and close variants. Add chapters with timestamps. Link to the corresponding blog post in the description — this earns backlinks from YouTube to the blog.</p>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S12: COMMUNITY & PR                     -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s12">
+<h2><span class="h2n">12</span>Community &amp; PR</h2>
+
+<h3>Community Presence — Non-Promotional Participation</h3>
+<p>The most powerful marketing is being the founder who answers questions genuinely in the communities your users hang out in. This isn't a marketing tactic — it's how great products build loyal user bases. Commit 30 minutes/day to answering questions about PDF tools, privacy, and document handling in Reddit, Discord servers, and relevant forums.</p>
+<p>When someone in r/privacy asks "what PDF tool doesn't upload my files?" — you want that question to already have a genuine, detailed answer from a real person, not just a link to your site.</p>
+
+<h3>Press Outreach — Three Angles That Work</h3>
+
+<h4>Angle 1: The Privacy Story</h4>
+<p>Pitch: "Cloud PDF tools routinely upload sensitive documents — here's what happens to your files." This is newsworthy because it's a risk most users don't know about. Position CometPDF as the solution discovered during research.</p>
+<p><strong>Target publications:</strong> TechRadar (privacy section), The Register, Ars Technica, Wired (privacy desk), PCMag (security section), BleepingComputer, Dark Reading.</p>
+
+<h4>Angle 2: The Malware Threat</h4>
+<p>Pitch: "Hundreds of fake PDF converter sites are actually malware. Here's how users can protect themselves." This angle is topical (tech press covers fake PDF converter malware regularly) and positions CometPDF as the safe alternative without being promotional.</p>
+<p><strong>Target publications:</strong> Same as above + consumer publications like How-To Geek, MakeUseOf, Digital Trends.</p>
+
+<h4>Angle 3: The Indie Dev / Bootstrapped Story</h4>
+<p>Pitch: "We built a cross-platform PDF toolkit that never touches your files — here's how." Founder story for indie developer publications and podcasts. Less backlink value, but builds E-E-A-T and brand trust.</p>
+<p><strong>Target publications:</strong> Indie Hackers, The Bootstrapped Founder newsletter, software development blogs.</p>
+
+<h3>PrivacyGuides.org Submission</h3>
+<p>PrivacyGuides.org (DR 68) actively maintains a list of recommended privacy-respecting software. They have a community-driven submission process on GitHub. Submitting CometPDF there and having it accepted is equivalent to a top-tier link + a permanent recommendation that drives ongoing referral traffic. Steps:</p>
+<ol>
+  <li>Review their current PDF tool recommendations (if any) at privacyguides.org/tools</li>
+  <li>Read their criteria for software inclusion (published on their GitHub)</li>
+  <li>Open a GitHub issue/PR submitting CometPDF with all required technical documentation</li>
+  <li>Participate in the community discussion that follows — answer questions thoroughly</li>
+</ol>
+
+<h3>Podcast Outreach (Month 6+)</h3>
+<p>Podcast appearances build E-E-A-T, earn links from show notes, and reach audiences that don't read tech blogs. Target podcasts in three categories:</p>
+<ul>
+  <li><strong>Privacy/security:</strong> The Privacy, Security, and OSINT Show; Darknet Diaries (difficult but high-value); Privacy Chat</li>
+  <li><strong>Productivity/software:</strong> Mac Power Users, Focused, The App Store Chronicles</li>
+  <li><strong>Indie dev/startup:</strong> Indie Bites, Build Your SaaS, The Bootstrapped Founder</li>
+</ul>
+<p>The pitch angle for most podcasts: "I built an offline PDF toolkit because I realized cloud tools expose confidential documents — here's what I learned about PDF privacy and why the problem is bigger than people realize."</p>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S13: MONTH-BY-MONTH ROADMAP             -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s13">
+<h2><span class="h2n">13</span>Month-by-Month Roadmap</h2>
+
+<p>This is the master execution plan. Each month has a clear theme, specific deliverables, and a success checkpoint. If a month's checkpoint is not hit, the following month's plan adjusts — but the sequence stays the same.</p>
+
+<!-- MONTH 1 -->
+<div class="phase ph1">
+  <div class="ph-head"><span class="ph-tag">Month 1</span><h3>Launch &amp; Index — Get Found</h3><span class="ph-tf">May 2026</span></div>
+  <div class="ph-body">
+    <h4>Theme: Build the technical foundation. Go live. Get indexed. Earn first links.</h4>
+    <p><strong>Week 1 — Domain, Hosting, Analytics</strong></p>
+    <ul>
+      <li>Register cometpdf.com (Namecheap or Cloudflare Registrar, ~$12/yr)</li>
+      <li>Deploy to Cloudflare Pages — connect repo, configure custom domain, force HTTPS</li>
+      <li>Install Google Analytics 4 — configure download button clicks as conversion events</li>
+      <li>Create and verify Google Search Console property (DNS TXT verification)</li>
+      <li>Create Bing Webmaster Tools property</li>
+      <li>Set up robots.txt (see Technical SEO section for exact code)</li>
+      <li>Deploy llms.txt at /llms.txt (see GEO section for exact content)</li>
+      <li>Configure 301 redirects: www → non-www, HTTP → HTTPS</li>
+    </ul>
+    <p><strong>Week 2 — Core Pages</strong></p>
+    <ul>
+      <li>Publish / (homepage) with: H1 keyword, trust badges, platform download buttons, feature grid, FAQ section with schema, privacy explainer section</li>
+      <li>Publish /download with OS-auto-detect (detect navigator.userAgent to show the right platform button first)</li>
+      <li>Publish /features hub page</li>
+      <li>Publish /pricing — "Free. Always." with clear feature list</li>
+      <li>Publish /faq with FAQPage schema — 10 questions minimum</li>
+      <li>Publish /about — founder name, photo, mission, founding story</li>
+      <li>Publish /legal/privacy-policy in plain English</li>
+      <li>Add Organization + WebSite + SoftwareApplication schema to homepage</li>
+      <li>Add Open Graph + Twitter Card tags to all pages</li>
+      <li>Generate and submit sitemap.xml to Google Search Console and Bing</li>
+    </ul>
+    <p><strong>Week 3 — Technical Verification</strong></p>
+    <ul>
+      <li>Verify all pages indexed via URL Inspection tool — request indexing for each</li>
+      <li>Run PageSpeed Insights on homepage — must hit LCP &lt;2.5s, CLS &lt;0.1</li>
+      <li>Run Google Rich Results Test on all schema implementations</li>
+      <li>Run Google Mobile-Friendly Test on all pages</li>
+      <li>Set up 404 page with links to /features and /download</li>
+      <li>Create Crunchbase listing</li>
+      <li>Create AngelList/Wellfound listing</li>
+      <li>Create GitHub repository (docs or source), link back to cometpdf.com</li>
+      <li>Claim Twitter/X @cometpdf, LinkedIn company page</li>
+    </ul>
+    <p><strong>Week 4 — First Content + First Links</strong></p>
+    <ul>
+      <li>Publish blog posts #1–4 (see Content Calendar)</li>
+      <li>Create AlternativeTo.net listing with "Offline," "Privacy," "Cross-platform" tags</li>
+      <li>Create Product Hunt draft — write all copy, gather screenshots, plan launch for Week 8</li>
+      <li>Begin Twitter/X posting — 1 tweet/day about PDF privacy or product features</li>
+      <li>Post to r/privacy introducing CometPDF (read subreddit rules first)</li>
+    </ul>
+    <div class="box box-green" style="margin-top:14px">
+      <div class="box-title bt-green">Month 1 Success Checkpoint</div>
+      <p>All core pages live and indexed. robots.txt and sitemap deployed. 4 blog posts published. 5–8 backlinks earned (GitHub, Crunchbase, AngelList, AlternativeTo, Reddit referral). GA4 showing first organic impressions in Search Console.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MONTH 2 -->
+<div class="phase ph1">
+  <div class="ph-head"><span class="ph-tag">Month 2</span><h3>Feature Pages + Platform Coverage</h3><span class="ph-tf">June 2026</span></div>
+  <div class="ph-body">
+    <h4>Theme: Build all feature pages and platform pages. Begin ranking for niche keywords.</h4>
+    <ul>
+      <li>Publish all 10 /features/* pages (compress, merge, sign, split, edit, pdf-to-word, protect, watermark, pdf-to-jpg, word-to-pdf) — each with HowTo schema, screenshots, FAQ section</li>
+      <li>Publish all 5 /platforms/* pages (windows, mac, linux, ios, android)</li>
+      <li>Mac and Linux platform pages are the priority — these have the least competition</li>
+      <li>Launch on Product Hunt (target Tuesday–Thursday). Brief 20 contacts to upvote on launch day.</li>
+      <li>Post "Show HN: CometPDF — offline PDF toolkit, files never leave your device" on Hacker News</li>
+      <li>Publish blog posts #5–12</li>
+      <li>Begin outreach to 10 "best offline pdf editor" roundup articles using template from Link Acquisition section</li>
+      <li>Submit to GetApp and Capterra (free listings)</li>
+      <li>Start email list — add signup form to download success page and blog sidebar</li>
+      <li>Run internal link audit: every feature page should link to 2 related features + 1 blog post</li>
+    </ul>
+    <div class="box box-green" style="margin-top:14px">
+      <div class="box-title bt-green">Month 2 Success Checkpoint</div>
+      <p>10 feature pages + 5 platform pages live. Product Hunt launched. 12 blog posts published. 15–25 referring domains. First Search Console rankings appearing for Layer 1 keywords (any position). Email list begun.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MONTH 3 -->
+<div class="phase ph2">
+  <div class="ph-head"><span class="ph-tag">Month 3</span><h3>Comparison Pages + Layer 2 Keywords</h3><span class="ph-tf">July 2026</span></div>
+  <div class="ph-body">
+    <h4>Theme: Build comparison pages. Begin ranking for competitor-alternative searches.</h4>
+    <ul>
+      <li>Publish /compare/cometpdf-vs-smallpdf — full comparison table, privacy section, FAQPage schema</li>
+      <li>Publish /compare/cometpdf-vs-adobe</li>
+      <li>Publish /compare/cometpdf-vs-ilovepdf</li>
+      <li>Publish /compare/cometpdf-vs-pdf24 — emphasize Mac/Linux advantage</li>
+      <li>Publish /compare/best-offline-pdf-editors (category hub)</li>
+      <li>Publish blog posts #13–18</li>
+      <li>Reach out to PrivacyGuides.org community — submit CometPDF through their GitHub process</li>
+      <li>Reach out to RestorePrivacy and Techlore with the privacy angle</li>
+      <li>Submit to SoftwareSuggest and G2 (free listings)</li>
+      <li>Begin YouTube channel — record and upload first 3 tutorial videos</li>
+      <li>Post to r/linux, r/macapps, r/degoogle</li>
+      <li>Run first content refresh: update the 4 blog posts from Month 1 with new data or screenshots if available</li>
+      <li>Check Search Console: which Layer 1 keywords are appearing in positions 11–30? These need internal link boosts or a second blog post targeting the same keyword cluster.</li>
+    </ul>
+    <div class="box box-green" style="margin-top:14px">
+      <div class="box-title bt-green">Month 3 Success Checkpoint</div>
+      <p>5 comparison pages live. 500–1,500 organic monthly visits. 5–15 Layer 1 keywords ranking in top 20. 25–40 referring domains. YouTube channel live with 3 videos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MONTH 4 -->
+<div class="phase ph2">
+  <div class="ph-head"><span class="ph-tag">Month 4</span><h3>Use Case Pages + Link Building Ramp</h3><span class="ph-tf">August 2026</span></div>
+  <div class="ph-body">
+    <h4>Theme: Professional use cases. Aggressive link building outreach.</h4>
+    <ul>
+      <li>Publish /use-cases/legal — "PDF tools for lawyers: why offline is non-negotiable"</li>
+      <li>Publish /use-cases/medical — HIPAA compliance angle, medical records PDF handling</li>
+      <li>Publish /use-cases/financial — financial documents, tax returns, bank statements</li>
+      <li>Publish /use-cases/students — free PDF editing for students</li>
+      <li>Publish blog posts #19–24 (including the original research piece — Post #24)</li>
+      <li>Pitch Post #24 research piece to TechRadar, PCMag, The Register under embargo 2 weeks before publish</li>
+      <li>Subscribe to HARO and Qwoted — begin responding to relevant journalist queries daily</li>
+      <li>Send outreach email to 25 more "best PDF tools" roundup articles</li>
+      <li>YouTube: publish 4 more videos (target 7 total)</li>
+      <li>Identify 10 YouTube channels with 50K–500K subscribers that have covered PDF tools — send review request with CometPDF download + brief explanation</li>
+    </ul>
+    <div class="box box-green" style="margin-top:14px">
+      <div class="box-title bt-green">Month 4 Success Checkpoint</div>
+      <p>4 use-case pages live. Research piece published and pitched. 40–60 referring domains. 2,000–5,000 organic monthly visits. Layer 1 keywords starting to enter top 10.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MONTHS 5-6 -->
+<div class="phase ph2">
+  <div class="ph-head"><span class="ph-tag">Months 5–6</span><h3>Scale Content + Pursue Top 10 Rankings</h3><span class="ph-tf">Sep–Oct 2026</span></div>
+  <div class="ph-body">
+    <h4>Theme: 3 posts/week cadence. Pursue top 10 for all Layer 1 keywords. Build 60–80 referring domains.</h4>
+    <ul>
+      <li>Publish 24+ blog posts across months 5–6 (3/week cadence)</li>
+      <li>Focus on long-tail how-tos: extract pages, redact PDF, add text, flatten PDF, OCR, rotate pages</li>
+      <li>Publish "PDF File Size Guide: When to Compress and By How Much" — highly shareable explainer</li>
+      <li>Publish "PDF Formats Explained: PDF/A, PDF/X, and When to Use Each" — GEO content, AI cites definitional posts</li>
+      <li>Guest post on 2 privacy publications (RestorePrivacy or Techlore)</li>
+      <li>Press outreach: pitch "fake PDF converter malware" story to tech journalists</li>
+      <li>Submit to university IT department resource pages (3–5 universities)</li>
+      <li>Run full internal link audit — every page should have 3+ inbound internal links from other pages</li>
+      <li>Translate top 5 pages to Spanish (international traffic opportunity — spanish-language PDF tool searches are high-volume)</li>
+      <li>Launch /changelog — document every product release with date and feature list</li>
+      <li>Set up Google Business Profile (entity signal even for software companies)</li>
+      <li>YouTube: reach 15 published videos, begin embedding videos in relevant blog posts</li>
+    </ul>
+    <div class="box box-green" style="margin-top:14px">
+      <div class="box-title bt-green">Month 6 Checkpoint</div>
+      <p>50–70 indexed pages. 60–80 referring domains. 8,000–20,000 organic monthly visits. Layer 1 keywords: top 5 for most. Domain Rating: 15–25. Layer 2 keywords entering top 20.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MONTHS 7-9 -->
+<div class="phase ph3">
+  <div class="ph-head"><span class="ph-tag">Months 7–9</span><h3>Authority Building + Layer 3 Entry</h3><span class="ph-tf">Nov 2026–Jan 2027</span></div>
+  <div class="ph-body">
+    <h4>Theme: Establish CometPDF as the definitive authority on offline PDF processing. Begin appearing for high-volume general terms.</h4>
+    <ul>
+      <li>Publish "State of PDF Privacy Report 2026/2027" — original research, annual asset, pitch widely to press</li>
+      <li>Launch /glossary — define 50+ PDF terms. Each definition is its own indexed page. This is an AI citation goldmine.</li>
+      <li>Launch /templates section — downloadable PDF templates (viral sharing potential)</li>
+      <li>Podcast outreach — pitch founder to appear on 5+ podcasts in the privacy/productivity/indie dev space</li>
+      <li>Begin tracking Layer 3 keyword rankings — what positions are we in for "compress pdf," "merge pdf," "sign pdf"?</li>
+      <li>For any Layer 3 keyword where we're in positions 11–30: add more internal links to that feature page, publish 2 more supporting blog posts targeting long-tail variants of that keyword</li>
+      <li>Translation: add French and German versions of top 5 pages</li>
+      <li>Partner outreach: contact 3 complementary privacy tools (VPN providers, password managers) about cross-promotion</li>
+      <li>First content refresh cycle: update all Phase 1 blog posts — new year, new stats, new screenshots</li>
+      <li>AI citation audit: run monthly monitoring routine and document gaps</li>
+    </ul>
+    <div class="box box-amber" style="margin-top:14px">
+      <div class="box-title bt-amber">Month 9 Checkpoint</div>
+      <p>80–100 referring domains. 20,000–40,000 organic monthly visits. Layer 1 keywords: #1–3 for all. Layer 2 keywords: top 10 for most. Layer 3 keywords: entering top 30. Domain Rating: 25–35.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MONTHS 10-12 -->
+<div class="phase ph4">
+  <div class="ph-head"><span class="ph-tag">Months 10–12</span><h3>Top of Niche — Year-End Authority Push</h3><span class="ph-tf">Feb–Apr 2027</span></div>
+  <div class="ph-body">
+    <h4>Theme: Consolidate niche leadership. Crack the top 20 for general PDF terms. Build toward 100K/month.</h4>
+    <ul>
+      <li>Publish "Best PDF Tools of 2027" — feature CometPDF prominently, rank competitors fairly. High link acquisition potential.</li>
+      <li>Launch /affiliate or /partner program — affiliates embed links to CometPDF, earning commission. This creates an inbound link network.</li>
+      <li>Google AI Overviews audit: test every major PDF query in Google with AI Overview enabled. For any query that shows a competitor: identify what content they have that we're missing and publish it.</li>
+      <li>Year-end "CometPDF: Year One" transparency report — download counts, usage stats, what we learned. Trust signal + link magnet.</li>
+      <li>Pursue 3 .edu backlinks by submitting CometPDF to university IT department "approved free software" pages</li>
+      <li>Full keyword gap analysis vs. competitors using Ahrefs or Semrush — identify any keyword cluster we haven't addressed</li>
+      <li>Content audit: identify the 10 lowest-performing blog posts by organic traffic and either update them significantly or consolidate them into a stronger piece</li>
+      <li>Run CPC analysis: are there any keywords where paid search data suggests we're leaving conversions on the table? Consider a small test budget ($200–500) to gather data.</li>
+    </ul>
+    <div class="box box-brand" style="margin-top:14px">
+      <div class="box-title bt-brand">Month 12 Checkpoint (Annual Goal)</div>
+      <p>100+ indexed pages. 100–200 referring domains. 40,000–100,000 organic monthly visits. Domain Rating: 30–45. Layer 1: #1 for all. Layer 2: top 5 for most. Layer 3: top 20 for 3–5 terms. Appearing in ChatGPT, Perplexity, and Google AI Overviews for core queries. 5,000–15,000 organic downloads/month.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S14: MILESTONES & KPIs                  -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s14">
+<h2><span class="h2n">14</span>Milestones &amp; KPIs</h2>
+
+<h3>North Star Metrics</h3>
+<div class="mg">
+  <div class="mc"><div class="v">100K</div><div class="l">Organic visits/month by Month 12</div></div>
+  <div class="mc"><div class="v">200+</div><div class="l">Referring domains by Month 12</div></div>
+  <div class="mc"><div class="v">DR 40+</div><div class="l">Domain Rating by Month 12</div></div>
+  <div class="mc"><div class="v">15K</div><div class="l">Organic downloads/month by Month 12</div></div>
+</div>
+
+<h3>Quarterly Milestone Table</h3>
+<div class="tw"><table>
+<thead><tr><th>Metric</th><th>Month 0</th><th>Month 3</th><th>Month 6</th><th>Month 9</th><th>Month 12</th></tr></thead>
+<tbody>
+<tr><td>Organic Monthly Visits</td><td>0</td><td>500–1,500</td><td>8,000–20,000</td><td>20,000–50,000</td><td>40,000–100,000</td></tr>
+<tr><td>Indexed Pages</td><td>0</td><td>20–30</td><td>50–70</td><td>70–100</td><td>100–150</td></tr>
+<tr><td>Ranking Keywords (any)</td><td>0</td><td>50–100</td><td>300–600</td><td>600–1,200</td><td>1,000–2,500</td></tr>
+<tr><td>Top 10 Rankings</td><td>0</td><td>5–15</td><td>50–100</td><td>100–200</td><td>200–400</td></tr>
+<tr><td>Domain Rating</td><td>0</td><td>5–10</td><td>15–25</td><td>25–35</td><td>30–45</td></tr>
+<tr><td>Referring Domains</td><td>0</td><td>15–30</td><td>50–80</td><td>80–120</td><td>100–200</td></tr>
+<tr><td>Organic Downloads/mo</td><td>0</td><td>50–300</td><td>800–2,500</td><td>2,500–7,000</td><td>5,000–15,000</td></tr>
+<tr><td>Email Subscribers</td><td>0</td><td>100–300</td><td>1,000–3,000</td><td>3,000–8,000</td><td>8,000–20,000</td></tr>
+</tbody>
+</table></div>
+
+<h3>Weekly Tracking Routine (30 min every Monday)</h3>
+<ul class="cl">
+  <li>Open Google Search Console → Performance → compare to previous week. Are impressions and clicks up?</li>
+  <li>Check which new keywords entered positions 1–20 this week — celebrate and note for internal linking opportunities</li>
+  <li>Review Coverage tab for any new crawl errors — fix 404s immediately</li>
+  <li>Check Core Web Vitals report — any pages that dropped below threshold?</li>
+  <li>Log weekly organic traffic in a simple spreadsheet — one row per week</li>
+  <li>Check for any manual actions in the Manual Actions report</li>
+</ul>
+
+<h3>Monthly Tracking Routine (2 hrs, first Monday of each month)</h3>
+<ul class="cl">
+  <li>Record organic traffic by page in GA4 — which pages grew? Which declined?</li>
+  <li>Check Domain Rating in Ahrefs (free account for basic tracking) or Moz</li>
+  <li>Count new referring domains acquired vs. last month</li>
+  <li>Run position tracking for top 20 target keywords — screenshot for records</li>
+  <li>Run AI citation audit: search core queries in ChatGPT, Perplexity, Google AI Overviews</li>
+  <li>Run PageSpeed Insights on homepage and top 3 traffic pages</li>
+  <li>Count content published vs. content calendar target — are we on pace?</li>
+  <li>Update sitemap if new pages were added</li>
+  <li>Review outreach pipeline — how many emails sent? How many responses? How many links earned?</li>
+</ul>
+
+<h3>Risk Register</h3>
+<div class="tw"><table>
+<thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Google algorithm update penalizes content</td><td>Medium</td><td>High</td><td>Follow E-E-A-T best practices; real author bios; original screenshots; factual content with sources. Don't keyword-stuff.</td></tr>
+<tr><td>Competitor launches offline product</td><td>Low (requires architectural rebuild)</td><td>High</td><td>Build brand recognition and backlinks faster; own the entity before they can. Speed is the moat.</td></tr>
+<tr><td>Low download conversion despite traffic</td><td>Medium</td><td>Medium</td><td>A/B test download CTAs; ensure OS auto-detection works; add trust signals (download count, reviews); simplify the download flow</td></tr>
+<tr><td>Reddit/community spam complaints</td><td>Medium if handled wrong</td><td>Medium</td><td>Follow the community posting rules precisely. Never use promotional language. Engage genuinely.</td></tr>
+<tr><td>Fake CometPDF sites impersonating product</td><td>Low initially, grows with success</td><td>High</td><td>Register cometpdf.app, cometpdf.io, getcometpdf.com now ($12 each). Add "only download from cometpdf.com" to all pages. Create a "Is this site legitimate?" FAQ.</td></tr>
+<tr><td>Content quality drops with volume</td><td>High without process</td><td>Medium</td><td>Create a pre-publish checklist (see On-Page Standards section). Every post reviewed against checklist before publishing.</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S15: RESOURCE PLAN                      -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s15">
+<h2><span class="h2n">15</span>Resource Plan</h2>
+
+<h3>Solo Founder — Minimum Viable Execution</h3>
+<div class="tw"><table>
+<thead><tr><th>Task</th><th>Time/Week</th><th>Phase</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Blog posts (2/week, ~1,500 words each)</td><td>6–8 hrs</td><td>All phases</td><td>Use AI drafting to create a first draft, then human editing. Never publish AI drafts verbatim — add personal knowledge, original screenshots, real examples. The AI draft saves 60% of writing time.</td></tr>
+<tr><td>Technical SEO monitoring</td><td>1 hr</td><td>All phases</td><td>Weekly Search Console check. Monthly PageSpeed + schema audit.</td></tr>
+<tr><td>Link building outreach</td><td>2–3 hrs</td><td>Months 2–12</td><td>Batched emails — write 10 outreach emails in one session, send them, follow up next week. Don't spread it through the week.</td></tr>
+<tr><td>Social media (Twitter + Reddit)</td><td>2–3 hrs</td><td>All phases</td><td>30 min/day. Batch-prepare tweets for the week on Monday morning.</td></tr>
+<tr><td>YouTube video</td><td>4–6 hrs</td><td>Month 3+</td><td>1 video/2 weeks initially. Screen recording + narration + basic edit. OBS Studio for recording (free).</td></tr>
+<tr><td>Email newsletter</td><td>1 hr</td><td>Month 2+</td><td>Weekly email. Short. One useful tip. Not a newsletter — a note from a founder.</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>13–18 hrs/week</strong></td><td></td><td>Sustainable for a solo founder working on this as a primary focus</td></tr>
+</tbody>
+</table></div>
+
+<h3>Budget Allocation (If You Have It)</h3>
+<div class="tw"><table>
+<thead><tr><th>Tool / Resource</th><th>Cost/Month</th><th>Priority</th><th>What It Unlocks</th></tr></thead>
+<tbody>
+<tr><td>Ahrefs (Lite)</td><td>$99/mo</td><td>High</td><td>Keyword research, competitor analysis, backlink tracking. Replace with free alternatives (Ubersuggest, Semrush free tier) if budget-constrained.</td></tr>
+<tr><td>Freelance content writer</td><td>$400–$1,200/mo</td><td>High</td><td>Scale to 4–6 posts/week without burning out. Brief them with the keyword, outline, and screenshots — they write the draft, you edit for accuracy.</td></tr>
+<tr><td>Screaming Frog (annual)</td><td>$18/mo</td><td>Medium</td><td>Full site crawl for technical SEO issues. Essential once the site has 50+ pages.</td></tr>
+<tr><td>Brevo / ConvertKit (email)</td><td>$0–$30/mo</td><td>Medium</td><td>Email list management. Free up to 1,000 subscribers (ConvertKit) or 300 emails/day (Brevo).</td></tr>
+<tr><td>Small paid search test</td><td>$200–$500 one-time</td><td>Low</td><td>Test keyword → landing page → download conversion rate. Data informs SEO priority. Not ongoing spend.</td></tr>
+<tr><td>Loom (screen recording)</td><td>$0 (free tier)</td><td>Low</td><td>For YouTube tutorial recording. Free tier is sufficient.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Free Tool Stack for Month 1</h3>
+<p>You can execute the entire strategy with $0 in tool spend for the first 6 months:</p>
+<ul>
+  <li><strong>Keyword research:</strong> Google Keyword Planner (free with Google account) + Google Search Console Search Terms report + Google autocomplete</li>
+  <li><strong>Backlink tracking:</strong> Ahrefs free backlink checker (limited) + Google Search Console Links report</li>
+  <li><strong>Technical SEO:</strong> Google PageSpeed Insights + Google Search Console + Google Rich Results Test (all free)</li>
+  <li><strong>Rank tracking:</strong> Google Search Console Performance report → filter by page, sort by position</li>
+  <li><strong>Email:</strong> Brevo free tier (300 emails/day, unlimited subscribers)</li>
+  <li><strong>Analytics:</strong> GA4 (free) + Cloudflare Pages analytics (free)</li>
+  <li><strong>Content drafts:</strong> Claude (current tool) or any AI writing assistant for first drafts</li>
+</ul>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- S16: START HERE — DAY 1                 -->
+<!-- ═══════════════════════════════════════ -->
+<section class="sec" id="s16">
+<h2><span class="h2n">16</span>Start Here — Day 1 Checklist</h2>
+
+<p>If you have two hours right now, these are the 10 actions that unlock everything else. They cost under $20, generate your first indexed pages, and set up the infrastructure all future SEO and marketing work depends on. Do them in order — each one enables the next.</p>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div>
+      <div class="step-title">Register cometpdf.com (~$12)</div>
+      <div class="step-desc">Go to Cloudflare Registrar (cloudflare.com/registrar) — they sell at cost with no markup. Register cometpdf.com. While there, also register cometpdf.app as a defensive registration ($10). Every day you don't own this domain is a squatting risk. Takes 5 minutes.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div>
+      <div class="step-title">Deploy to Cloudflare Pages (free)</div>
+      <div class="step-desc">Sign up at pages.cloudflare.com. Connect your GitHub repo. Cloudflare automatically builds and deploys on every git push, gives you a global CDN, and forces HTTPS. Even a "coming soon" page is better than nothing — get something live. Verify your custom domain in DNS settings. Takes 15 minutes.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div>
+      <div class="step-title">Create and verify Google Search Console</div>
+      <div class="step-desc">Go to search.google.com/search-console. Add your property as "Domain" (not URL-prefix). Verify ownership by adding the TXT record to your DNS (Cloudflare dashboard makes this trivial). This is the single most important 5-minute SEO action — it tells Google to start indexing your site, and gives you data from day one. Every day of delay is a day without data.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div>
+      <div class="step-title">Deploy robots.txt and llms.txt</div>
+      <div class="step-desc">Copy the exact robots.txt code from Section 7 of this document. Deploy it at /robots.txt. Copy the llms.txt content from Section 10. Deploy at /llms.txt. These two files take 10 minutes but are required infrastructure — without robots.txt, Google might crawl /api/ routes. Without llms.txt, AI crawlers don't have a product description to cite.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div>
+      <div class="step-title">Publish the homepage with schema</div>
+      <div class="step-desc">The homepage must have: H1 with target keyword, trust badge row ("No upload · No account · No cloud"), platform download buttons, feature grid, and FAQ section. Add the SoftwareApplication JSON-LD schema from Section 6 to the &lt;head&gt;. Validate with Google Rich Results Test. This page becomes the hub all future pages point to.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">6</div>
+    <div>
+      <div class="step-title">Submit sitemap to Google Search Console and Bing</div>
+      <div class="step-desc">Generate your sitemap.xml (most site builders do this automatically, or use xml-sitemaps.com for a static site). Submit it in Google Search Console → Sitemaps. Also sign up for Bing Webmaster Tools (bing.com/webmasters) and submit there too. Bing is 15% of desktop search — it's free and takes 5 minutes. Bing also powers DuckDuckGo results.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">7</div>
+    <div>
+      <div class="step-title">Create Crunchbase + AlternativeTo listings</div>
+      <div class="step-desc">Crunchbase (crunchbase.com): Register, add CometPDF as a company. Fill every field — description, founding date, website, social profiles. This builds entity recognition. AlternativeTo (alternativeto.net): Create a listing under "PDF editor" category. Tag with "Offline," "Privacy," "Free," "Cross-platform." These two listings alone earn DR 80+ and 90+ backlinks within 48 hours.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">8</div>
+    <div>
+      <div class="step-title">Publish your first blog post</div>
+      <div class="step-desc">Write and publish: "Is It Safe to Upload Your PDFs Online? The Truth About Cloud PDF Tools." Target keyword: "is it safe to upload pdf." This post earns traffic from users already worried about privacy — they're perfectly primed to download CometPDF. Aim for 1,800+ words. Include at least 2 internal links (to the homepage and /features). Add BlogPosting schema. Request indexing via URL Inspection in Search Console.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">9</div>
+    <div>
+      <div class="step-title">Set up Google Analytics 4</div>
+      <div class="step-desc">Create a GA4 property at analytics.google.com. Add the tracking snippet to every page. Configure a conversion event for "download_click" (tracks when users click the download button). From day 1, you need to know where traffic comes from, which pages convert, and what the path to download looks like. This data shapes every future decision.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">10</div>
+    <div>
+      <div class="step-title">Create the GitHub repository and product hunt draft</div>
+      <div class="step-desc">Create a public GitHub repo for CometPDF (even just a docs/issues repo). Add cometpdf.com to the website field. This creates a DR 95+ backlink immediately. Then create a Product Hunt account and begin drafting your launch — write the tagline, description, and upload screenshots. Don't launch yet (wait until Month 2 when you have more pages live), but having the draft ready means you can launch the moment you're ready.</div>
+    </div>
+  </div>
+</div>
+
+<div class="box box-green" style="margin-top:24px">
+  <div class="box-title bt-green">The Bottom Line</div>
+  <p>CometPDF has a structural advantage that no amount of money buys for competitors: they cannot be offline because their entire product is built around cloud processing. This document is the systematic plan to turn that advantage into market leadership. The strategy works because every piece reinforces every other piece — content earns links, links build authority, authority unlocks higher-volume keywords, higher-volume keywords compound into downloads, downloads become reviews, reviews become more links.</p>
+  <p style="margin-top:8px">The only way this strategy fails is if execution is inconsistent. Two posts/week for 12 months. One link-building session per week. Monthly tracking. That's it. The compounding takes care of the rest.</p>
+</div>
+
+<div class="footer">
+  <p>CometPDF — Master SEO &amp; Marketing Strategy | Confidential Cofounder Briefing | May 2026</p>
+  <p style="margin-top:4px">All traffic projections based on comparable greenfield SaaS SEO trajectories with consistent execution.</p>
+</div>
+</section>
+
+</main>
+<script>
+const secs=document.querySelectorAll('.sec');
+const links=document.querySelectorAll('#sb a');
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.remove('on'));const t=document.querySelector('#sb a[href="#'+en.target.id+'"]');if(t)t.classList.add('on')}})},{threshold:.15,rootMargin:'-10% 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
